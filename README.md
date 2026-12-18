@@ -1,6 +1,8 @@
 # Ontario College Enrolment Analytics — Sheridan Exposure & Cap-Shock Study
 
-An end-to-end AWS serverless analytics pipeline (**Amazon S3 → AWS Glue Data Catalog → Amazon Athena**), a one-page executive business case for Sheridan College's Vice-President, Enrolment Management, and an interactive static web workbench (`index.html`) ready for GitHub Pages.
+**Live Interactive Workbench:** https://probotisop.github.io/sheridan-enrolment-analytics/
+
+An end-to-end AWS serverless analytics pipeline (**Amazon S3 → AWS Glue Data Catalog → Amazon Athena**), a one-page executive business case for Sheridan College's Vice-President, Enrolment Management, and an interactive static web workbench (`index.html`) deployed on GitHub Pages.
 
 Built for **INFO50954: Applied Data Analytics with AI and Cloud Platforms 1** (Sheridan College, PDAVN).
 
