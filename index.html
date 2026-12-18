@@ -1,0 +1,774 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sheridan Enrolment Analytics · INFO50954 Cloud Business Case</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=IBM+Plex+Mono:wght@500;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4F5F1;--card:#FFFFFF;--ink:#111311;--ink2:#363B32;--muted:#61675C;--line:#E1E4DB;
+  --dark:#111311;--dark2:#1B1E1A;--darkline:#2E332B;--lime:#CEFA4D;--lime2:#B8E830;--lime-bg:#EBFEC0;
+  --ok:#166534;--ok-bg:#DCFCE7;--risk:#B91C1C;--risk-bg:#FEE2E2;--warn:#9A3412;--warn-bg:#FFEDD5;
+  --display:"Bricolage Grotesque","Segoe UI Variable","Segoe UI",sans-serif;
+  --sans:"Public Sans","Segoe UI Variable","Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono","Consolas",monospace;
+}
+*{box-sizing:border-box}
+::selection{background:var(--lime);color:var(--ink)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 14px/1.5 var(--sans);font-variant-numeric:tabular-nums}
+a{color:inherit}
+
+/* Sticky Top Nav */
+.topbar{position:sticky;top:0;z-index:40;background:rgba(244,245,241,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1360px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand-mark{width:34px;height:34px;border-radius:10px;background:var(--dark);display:grid;place-items:center;flex-shrink:0}
+.brand-t{font:800 15.5px/1.1 var(--display);letter-spacing:-.02em}
+.brand-s{font-size:11.5px;color:var(--muted)}
+.tabs{display:flex;gap:3px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px}
+.tabs button{border:0;background:transparent;color:var(--ink2);font:600 12.5px var(--sans);padding:6px 12px;border-radius:999px;cursor:pointer;transition:background .15s,color .15s}
+.tabs button:hover{background:var(--bg);color:var(--ink)}
+.tabs button.on{background:var(--dark);color:#fff}
+.top-actions{display:flex;gap:8px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 13px var(--sans);padding:8px 14px;border-radius:999px;cursor:pointer;text-decoration:none;transition:background .15s,border-color .15s}
+.btn:hover{background:var(--bg);border-color:#C5CABD}
+.btn.primary{background:var(--dark);border-color:var(--dark);color:#fff}
+.btn.primary:hover{background:#232822}
+.btn.lime{background:var(--lime);border-color:var(--lime);color:var(--ink);font-weight:700}
+.btn.lime:hover{background:var(--lime2)}
+
+/* Layout */
+.wrap{max-width:1320px;margin:0 auto;padding:24px 24px 48px}
+.view{display:none}
+.view.on{display:block}
+.grid-2{display:grid;grid-template-columns:1.55fr 1fr;gap:16px}
+.grid-eq{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stack{display:flex;flex-direction:column;gap:16px}
+
+/* Cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+.card.dark{background:var(--dark);border-color:var(--dark);color:#fff}
+.card.lime{background:var(--lime);border-color:var(--ink);color:var(--ink)}
+.card-h{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.card-h h2,.card-h h3{margin:0;font-family:var(--display);letter-spacing:-.02em}
+.card-h h2{font-size:19px;font-weight:800}
+.card-h h3{font-size:16px;font-weight:800}
+.tag{display:inline-flex;align-items:center;font:700 11.5px var(--mono);padding:3px 9px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--ink2)}
+.tag.dark{background:var(--dark);border-color:var(--dark);color:var(--lime)}
+.tag.lime{background:var(--lime);border-color:var(--lime);color:var(--ink)}
+.tag.ok{background:var(--ok-bg);border-color:#BBF7D0;color:var(--ok)}
+.tag.risk{background:var(--risk-bg);border-color:#FECACA;color:var(--risk)}
+.tag.warn{background:var(--warn-bg);border-color:#FED7AA;color:var(--warn)}
+
+/* Hero */
+.hero-title{margin:0 0 10px;font:800 32px/1.08 var(--display);letter-spacing:-.03em}
+.hero-sub{margin:0 0 16px;color:#C4CBC0;font-size:14.5px;max-width:68ch}
+.kpi-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi-l{font-size:12px;color:var(--muted);font-weight:600;margin-bottom:4px}
+.kpi-v{font:800 26px/1.1 var(--mono);letter-spacing:-.03em}
+.kpi-s{font-size:12px;color:var(--ink2);margin-top:4px}
+
+/* Insights & Action */
+.ins{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.ins:last-child{margin-bottom:0}
+.ins-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px;flex-wrap:wrap}
+.ins-num{font:800 17px var(--mono);letter-spacing:-.02em}
+.ins p{margin:0;color:var(--ink2)}
+.qlink{border:0;background:var(--dark);color:var(--lime);font:700 11.5px var(--mono);padding:4px 10px;border-radius:999px;cursor:pointer}
+.qlink:hover{background:#272C25}
+.action-inner{border:1.5px dashed rgba(17,19,17,.35);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:12px;height:100%}
+.fc-box{background:var(--dark);color:#F3F5F0;border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.45}
+
+/* Controls & Sliders */
+.seg{display:inline-flex;gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{border:0;background:transparent;color:var(--ink2);font:600 12px var(--sans);padding:5px 12px;border-radius:999px;cursor:pointer}
+.seg button.on{background:var(--dark);color:#fff}
+.seg.dark{background:var(--dark2);border-color:var(--darkline)}
+.seg.dark button{color:#A9B0A4}
+.seg.dark button.on{background:var(--lime);color:var(--ink)}
+.ctrl-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+select,input[type=search]{font:500 13.5px var(--sans);padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);outline:none}
+select:focus,input[type=search]:focus{border-color:var(--ink)}
+.slider-box{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.slider-box label{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:13.5px;margin-bottom:6px}
+.slider-box .sv{font-family:var(--mono);font-size:14px;background:var(--dark);color:var(--lime);padding:2px 8px;border-radius:6px}
+input[type=range]{width:100%;appearance:none;height:6px;border-radius:999px;background:#D7DCD0;outline:none}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:18px;height:18px;border-radius:50%;background:var(--lime);border:2.5px solid var(--dark);cursor:pointer}
+.presets{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.presets button{border:1px solid var(--line);background:var(--card);color:var(--ink2);font:600 12px var(--sans);padding:6px 11px;border-radius:999px;cursor:pointer}
+.presets button.on,.presets button:hover{background:var(--dark);border-color:var(--dark);color:#fff}
+
+/* SVG chart containers & tooltip */
+.chart-wrap{position:relative;width:100%}
+.tip{position:fixed;pointer-events:none;z-index:90;background:#111311;color:#F4F5F1;border:1px solid #353B31;border-radius:10px;padding:9px 12px;font-size:12.5px;line-height:1.4;box-shadow:0 10px 28px rgba(0,0,0,.22);display:none;max-width:280px}
+.tip b{color:var(--lime)}
+
+/* Tables */
+.tbl-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px;max-height:520px}
+table.tbl{width:100%;border-collapse:collapse;font-size:13px}
+table.tbl th{position:sticky;top:0;background:var(--bg);text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);font-weight:700;white-space:nowrap;cursor:pointer;user-select:none}
+table.tbl th:hover{background:#E8EBE2}
+table.tbl td{padding:8px 12px;border-bottom:1px solid #EFF1EB;white-space:nowrap}
+table.tbl tr.sh td{background:var(--lime-bg);font-weight:700}
+table.tbl tr:hover td{background:#F7F8F4}
+table.tbl tr.sh:hover td{background:#E3FAAC}
+.num-c{text-align:right;font-family:var(--mono)}
+
+/* Code & AWS Screenshots */
+pre.sql{margin:0;background:var(--dark);color:#EBF0E6;font:500 12.5px/1.5 var(--mono);padding:14px 16px;border-radius:12px;overflow:auto;border:1px solid var(--darkline)}
+.shot-img{width:100%;border-radius:12px;border:1px solid var(--line);cursor:zoom-in;display:block}
+.arch-img{width:100%;border-radius:12px;border:1px solid var(--line);display:block;background:var(--bg)}
+
+/* Lightbox */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(17,19,17,.88);display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.lb.on{display:flex}
+.lb img{max-width:96vw;max-height:92vh;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+
+footer{max-width:1320px;margin:0 auto;padding:0 24px 36px;color:var(--muted);font-size:12.5px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media(max-width:960px){
+  .grid-2,.grid-eq,.grid-4,.kpi-strip{grid-template-columns:1fr}
+  .hero-title{font-size:24px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#brief" onclick="setTab('brief');return false">
+      <div class="brand-mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 14h4l3-7 4 12 3-5h4" stroke="#CEFA4D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div><div class="brand-t">Sheridan Enrolment Analytics</div><div class="brand-s">INFO50954 · AWS S3 → Glue Catalog → Athena</div></div>
+    </a>
+    <nav class="tabs" id="tabs" aria-label="Workspace sections">
+      <button class="on" data-tab="brief">Executive Brief</button>
+      <button data-tab="sector">Sector &amp; Quadrant</button>
+      <button data-tab="sim">Budget Simulator</button>
+      <button data-tab="explorer">624-Row Explorer</button>
+      <button data-tab="aws">AWS Pipeline &amp; SQL</button>
+    </nav>
+    <div class="top-actions">
+      <a class="btn" href="data/ontario_college_enrolment_status.csv" download>Download CSV</a>
+      <button class="btn lime" onclick="setTab('aws')">View AWS Proof</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- VIEW 1: EXECUTIVE BRIEF -->
+  <section class="view on" id="v-brief">
+    <div class="kpi-strip" id="kpiStrip"></div>
+
+    <div class="grid-2" style="margin-bottom:16px">
+      <article class="card dark">
+        <div class="card-h" style="margin-bottom:10px">
+          <span class="tag lime">MEASURED IN AMAZON ATHENA · 2012-13 TO 2024-25</span>
+          <div class="seg dark" id="briefChartMode">
+            <button class="on" data-m="share">Intl Share %</button>
+            <button data-m="stack">Domestic vs Intl Headcount</button>
+          </div>
+        </div>
+        <h1 class="hero-title">Sheridan's enrolment rests on international students. Rebalance before the cap catches up.</h1>
+        <p class="hero-sub">Full-time fall headcount across all 24 Ontario public colleges (Ontario Data Catalogue, 624 rows queried in Amazon Athena). Hover any fiscal year below to inspect exact domestic and international counts.</p>
+        <div class="chart-wrap" id="briefChart"></div>
+      </article>
+
+      <aside class="card lime" style="padding:12px">
+        <div class="action-inner">
+          <div class="card-h" style="margin-bottom:0">
+            <h2>Recommended action</h2>
+            <span class="tag dark">VP, ENROLMENT</span>
+          </div>
+          <p style="margin:0"><b>Move part of the 2026-27 international recruitment budget</b> into domestic recruitment and first-year retention, and set an institutional ceiling to keep international share at or below <b>47.1%</b>.</p>
+          <p style="margin:0"><b>Why (from Key Insight 2):</b> 19 of 24 Ontario colleges already lost international students in 2024-25 under the federal study-permit cap. Sheridan's +6.2% gain is an outlier that is unlikely to last, while domestic growth is already underway (<b>+404</b> students in 2024-25, Query 1).</p>
+          <div class="fc-box">
+            <span class="tag lime" style="margin-right:6px">FORECAST, NOT MEASURED</span>
+            A 10% drop in international headcount would cost <b>~1,162</b> full-time students — nearly <b>3×</b> Sheridan's 2024-25 domestic gain.
+          </div>
+          <button class="btn primary" style="align-self:flex-start" onclick="setTab('sim')">Open interactive budget simulator →</button>
+        </div>
+      </aside>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-h"><h3>Key insights</h3><span class="tag">VERIFIED AGAINST ATHENA SCREENSHOTS</span></div>
+        <div class="ins">
+          <div class="ins-top"><span class="ins-num">13.3% → 47.1% international share</span><button class="qlink" onclick="jumpSql(1)">Inspect Query 1 →</button></div>
+          <p><b>Nearly half of Sheridan's full-time students are now international.</b> International headcount climbed from 2,274 (13.3%) in 2012-13 to 11,622 (47.1% of 24,675) in 2024-25. Over the same period, domestic headcount dropped from 14,832 to 13,053 (<b>−1,779</b>).</p>
+        </div>
+        <div class="ins">
+          <div class="ins-top"><span class="ins-num">+6.2% gain while 19 of 24 colleges fell</span><button class="qlink" onclick="jumpSql(2)">Inspect Queries 2 &amp; 3 →</button></div>
+          <p><b>Sheridan grew against the provincial cap shock.</b> In 2024-25 (first fall intake under the Jan 2024 federal cap), 19 of 24 colleges lost international students — including Conestoga (<b>−27.2%</b>, −8,718) and Seneca (<b>−16.3%</b>, −2,388). Sheridan gained <b>+676 (+6.2%)</b> and ranks <b>#14 of 24</b> on international share (47.1%).</p>
+        </div>
+      </div>
+
+      <div class="stack">
+        <div class="card">
+          <div class="card-h"><h3>Business question</h3><span class="tag">MANAGER &amp; DECISION</span></div>
+          <p style="margin:0 0 8px"><b>Manager:</b> Vice-President, Enrolment Management, Sheridan College.<br><b>Decision:</b> Splitting the 2026-27 recruitment budget and first-year seat targets between international and domestic students.</p>
+          <blockquote style="margin:0;padding:10px 14px;background:var(--bg);border-radius:10px;border:1px solid var(--line);font-style:italic">“Should Sheridan's Vice-President, Enrolment Management move part of the 2026-27 recruitment budget from international to domestic students, given how much of Sheridan's full-time enrolment now depends on international students?”</blockquote>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>Data provenance &amp; governance</h3><span class="tag ok">OPEN GOV · ZERO PII</span></div>
+          <p style="margin:0;color:var(--ink2)"><b>College Enrolment (headcount) 2024-25</b>, Ontario Ministry of Colleges and Universities (<a href="https://data.ontario.ca/dataset/college-enrolment" target="_blank" rel="noopener">data.ontario.ca/dataset/college-enrolment</a>), Open Government Licence – Ontario, downloaded <b>10 December 2026</b>. “Status” sheet saved as one 27.7 KB CSV (<b>624 rows</b> verified in Athena, 24 colleges, 2012-13 to 2024-25). Aggregate counts only; three suppressed cells (“*”, &lt;10) left blank.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 2: SECTOR BENCHMARK & QUADRANT -->
+  <section class="view" id="v-sector">
+    <div class="grid-2" style="margin-bottom:16px">
+      <div class="card">
+        <div class="card-h">
+          <div>
+            <h2>Concentration vs. Cap-Shock Quadrant (All 24 Colleges)</h2>
+            <div style="font-size:13px;color:var(--muted)">X = Pre-cap international share (2023-24) · Y = Cap-year YoY international change (2024-25) · Bubble size = total headcount. Click any bubble to compare against Sheridan.</div>
+          </div>
+          <span class="tag">QUERIES 2 &amp; 3</span>
+        </div>
+        <div class="chart-wrap" id="quadChart"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-h">
+          <h3>Head-to-head 13-year comparator</h3>
+          <span class="tag">624-ROW ENGINE</span>
+        </div>
+        <div class="ctrl-row">
+          <select id="cmpA" aria-label="College A"></select>
+          <span style="font-weight:700;color:var(--muted)">vs</span>
+          <select id="cmpB" aria-label="College B"></select>
+        </div>
+        <div class="chart-wrap" id="cmpChart"></div>
+        <div id="cmpMetrics" style="margin-top:12px"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-h">
+        <h3>Provincial 24-college leaderboard (2024-25)</h3>
+        <div class="ctrl-row" style="margin:0">
+          <input type="search" id="rankSearch" placeholder="Filter colleges...">
+          <button class="btn" id="exportRankBtn">Export CSV</button>
+        </div>
+      </div>
+      <div class="tbl-wrap"><table class="tbl" id="rankTbl"></table></div>
+    </div>
+  </section>
+
+  <!-- VIEW 3: BUDGET & SEAT SIMULATOR -->
+  <section class="view" id="v-sim">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-h">
+          <div>
+            <h2>2025-26 to 2027-28 Enrolment &amp; Tuition-Weight Simulator</h2>
+            <div style="font-size:13px;color:var(--muted)">Starts from Sheridan's measured 2024-25 baseline (13,053 domestic · 11,622 international · 47.1% share). All projections are scenario forecasts.</div>
+          </div>
+          <span class="tag dark">FORECAST, NOT MEASURED</span>
+        </div>
+
+        <div class="slider-box">
+          <label><span>Annual international headcount change</span><span class="sv" id="simIv">-10.0%</span></label>
+          <input id="simI" type="range" min="-35" max="15" step="0.5" value="-10">
+          <div class="presets" id="simPresets"></div>
+        </div>
+
+        <div class="slider-box">
+          <label><span>Annual domestic headcount growth target</span><span class="sv" id="simDv">+3.2%</span></label>
+          <input id="simD" type="range" min="-10" max="15" step="0.1" value="3.2">
+          <div style="font-size:12px;color:var(--muted);margin-top:4px">Default +3.2% matches Sheridan's measured 2023-24 → 2024-25 domestic growth (+404 students).</div>
+        </div>
+
+        <div class="grid-eq">
+          <div class="slider-box" style="margin-bottom:0">
+            <label><span>Target intl share ceiling</span><span class="sv" id="simCv">47.1%</span></label>
+            <input id="simC" type="range" min="30" max="55" step="0.1" value="47.1">
+          </div>
+          <div class="slider-box" style="margin-bottom:0">
+            <label><span>Intl-to-domestic tuition ratio (Forecast)</span><span class="sv" id="simRv">3.8×</span></label>
+            <input id="simR" type="range" min="1" max="4.5" step="0.1" value="3.8">
+          </div>
+        </div>
+
+        <div style="margin-top:16px">
+          <div class="card-h" style="margin-bottom:8px">
+            <h3>3-Year Projected Headcount Trajectory (Forecast)</h3>
+            <button class="btn" id="exportSimBtn">Download Scenario CSV</button>
+          </div>
+          <div class="chart-wrap" id="simChart"></div>
+        </div>
+      </div>
+
+      <div class="stack">
+        <div class="card dark">
+          <div class="card-h"><h3>Year 1 Impact (2025-26 Forecast)</h3><span id="simBadge" class="tag lime">WITHIN CEILING</span></div>
+          <div class="grid-eq" style="gap:12px">
+            <div style="background:var(--dark2);border:1px solid var(--darkline);border-radius:12px;padding:14px">
+              <div style="font-size:12px;color:#9BA195">Projected total headcount</div>
+              <div style="font:800 28px var(--mono);color:#fff" id="simTotal">23,930</div>
+              <div style="font-size:12.5px;color:#C8CEC2" id="simDelta">-745 vs 2024-25</div>
+            </div>
+            <div style="background:var(--dark2);border:1px solid var(--darkline);border-radius:12px;padding:14px">
+              <div style="font-size:12px;color:#9BA195">Projected international share</div>
+              <div style="font:800 28px var(--mono);color:var(--lime)" id="simShare">43.7%</div>
+              <div style="font-size:12.5px;color:#C8CEC2" id="simShareSub">3.4 pp below 47.1% ceiling</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card lime" style="padding:12px">
+          <div class="action-inner">
+            <div class="card-h" style="margin-bottom:0"><h3>Domestic seats needed to hold baseline</h3><span class="tag dark">FORECAST</span></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+              <div style="background:rgba(17,19,17,.08);border-radius:12px;padding:12px">
+                <div style="font-size:12px;font-weight:700">Headcount parity (1:1)</div>
+                <div style="font:800 26px var(--mono)" id="simNeedH">+1,162</div>
+                <div style="font-size:12px">extra domestic seats</div>
+              </div>
+              <div style="background:var(--dark);color:#fff;border-radius:12px;padding:12px">
+                <div style="font-size:12px;color:#C8CEC2;font-weight:700">Tuition-weighted parity</div>
+                <div style="font:800 26px var(--mono);color:var(--lime)" id="simNeedR">+4,416</div>
+                <div style="font-size:12px;color:#C8CEC2" id="simNeedRSub">at 3.8× intl tuition ratio</div>
+              </div>
+            </div>
+            <p style="margin:0;font-size:13px"><b>Why tuition weighting matters:</b> Because Ontario international college tuition is typically 3.5×–4.5× domestic tuition (forecast assumption, not in the MCU headcount file), a 10% international decline creates a much steeper financial gap than headcount alone suggests.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-h"><h3>3-Year Scenario Table (Forecast)</h3><span class="tag">COMPOUNDED</span></div>
+          <div class="tbl-wrap"><table class="tbl" id="simTbl"></table></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 4: 624-ROW DATA EXPLORER -->
+  <section class="view" id="v-explorer">
+    <div class="card">
+      <div class="card-h">
+        <div>
+          <h2>Raw Dataset Explorer · Ontario College Enrolment (Status Sheet)</h2>
+          <div style="font-size:13px;color:var(--muted)">Query, slice, sort, and export the exact 624 rows uploaded to <code>s3://info50954-991859997-analytics/bonus/ontario_college_enrolment_status.csv</code>.</div>
+        </div>
+        <button class="btn primary" id="exportRawBtn">Export Filtered CSV</button>
+      </div>
+      <div class="ctrl-row">
+        <select id="exCollege" aria-label="Filter college"></select>
+        <select id="exYear" aria-label="Filter fiscal year"></select>
+        <select id="exOrigin" aria-label="Filter student origin">
+          <option value="">All origins</option>
+          <option value="Domestic">Domestic</option>
+          <option value="International">International</option>
+        </select>
+        <input type="search" id="exSearch" placeholder="Search rows...">
+        <button class="btn" id="exReset">Reset filters</button>
+      </div>
+      <div class="kpi-strip" id="exKpis" style="margin-bottom:14px"></div>
+      <div class="tbl-wrap"><table class="tbl" id="exTbl"></table></div>
+    </div>
+  </section>
+
+  <!-- VIEW 5: AWS PIPELINE, ATHENA SQL & AI AUDIT -->
+  <section class="view" id="v-aws">
+    <div class="stack">
+      <div class="card">
+        <div class="card-h">
+          <div>
+            <h2>AWS Cloud Analytics Architecture</h2>
+            <div style="font-size:13px;color:var(--muted)">Official full-color AWS Architecture Icons · Built in AWS Academy Learner Lab · Zero Redshift clusters used.</div>
+          </div>
+          <a class="btn" href="assets/architecture.svg" target="_blank" rel="noopener">Open Full SVG ↗</a>
+        </div>
+        <img class="arch-img" src="assets/architecture.svg" alt="AWS S3, Glue Data Catalog, Athena, and IAM architecture diagram">
+      </div>
+
+      <div class="card">
+        <div class="card-h">
+          <div>
+            <h2>Amazon Athena SQL Queries &amp; Execution Proof</h2>
+            <div style="font-size:13px;color:var(--muted)">All 5 queries executed on <code>info50954_glue.bonus</code> (Athena Engine v3 · 27.70 KB scanned per query). Account ID redacted for public GitHub safety; unredacted PDF submitted to SLATE.</div>
+          </div>
+          <div class="seg" id="sqlSeg"></div>
+        </div>
+        <div class="grid-eq" style="grid-template-columns:1fr 1.15fr">
+          <div class="stack">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <b id="sqlLabel" style="font-size:15px">Query 1</b>
+              <button class="btn lime" id="copySqlBtn">Copy SQL</button>
+            </div>
+            <pre class="sql" id="sqlPre"></pre>
+            <div class="tbl-wrap" style="max-height:360px"><table class="tbl" id="sqlResTbl"></table></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+              <span class="tag dark">ATHENA CONSOLE SCREENSHOT (CLICK TO ZOOM)</span>
+              <span class="tag">27.70 KB SCANNED</span>
+            </div>
+            <img id="sqlShot" class="shot-img" src="assets/public_shots/query1.png" alt="Athena query screenshot with account ID redacted">
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-eq">
+        <div class="card">
+          <div class="card-h"><h3>AI Claim Verification (Appendix C)</h3><span class="tag lime">CONFIRMED · QUERY 4</span></div>
+          <p style="margin:0 0 10px"><b>AI Tool:</b> Google Gemini (Flash model) via Antigravity agent, given Query 1 &amp; Query 2 outputs.</p>
+          <blockquote style="margin:0 0 10px;padding:10px 14px;background:var(--bg);border-radius:10px;border:1px solid var(--line);font-style:italic">“While 19 of 24 Ontario colleges lost international students in 2024-25, Sheridan posted the province's largest absolute gain (+676; +6.2%).”</blockquote>
+          <p style="margin:0;color:var(--ink2)"><b>Settlement (Query 4):</b> Sheridan leads Ontario in absolute gain (<b>+676</b>), ahead of Durham (+294) and Collège Boréal (+268). Query 2 confirms +6.2% and 19/24 declines. Nuance caught during review: +6.2% is #1 in <i>absolute</i> gain, but #3 in <i>percentage</i> gain behind Boréal (+35.7%) and Durham (+7.6%).</p>
+        </div>
+
+        <div class="card">
+          <div class="card-h"><h3>AI-Use &amp; Academic Integrity Note (Appendix D)</h3><span class="tag">DISCLOSED</span></div>
+          <p style="margin:0;color:var(--ink2)">Antigravity assisted with dataset discovery, XLSX-to-CSV Python extraction, Athena SQL drafting, local DuckDB verification, and building the PDF and this GitHub Pages workbench. Google Gemini generated the insights audited in Appendix C. Satnam Singh chose the business, manager, and decision, executed the S3 upload, <code>CREATE EXTERNAL TABLE</code>, and Queries 0–4 inside AWS Academy Learner Lab, captured all screenshots, rejected “sector-leading” framing, and explicitly labelled all projections and tuition assumptions as Forecast.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>Satnam Singh · Sheridan College PDAVN · INFO50954 Bonus Business Case</span>
+  <span>Data: Ontario Ministry of Colleges and Universities · Open Government Licence – Ontario (downloaded 10 Dec 2026)</span>
+</footer>
+
+<div class="tip" id="tip"></div>
+<div class="lb" id="lb" onclick="this.classList.remove('on')"><img id="lbImg" src="assets/public_shots/query1.png" alt="Zoomed Athena screenshot"></div>
+
+<script>
+const D={"cfg": {"student": "Satnam Singh", "student_id": "991859997", "bucket": "info50954-991859997-analytics", "download_date": "10 December 2026", "source_url": "https://data.ontario.ca/dataset/college-enrolment", "out_pdf": "Singh_Bonus_BusinessCase.pdf"}, "raw": [{"college_name": "Algonquin College", "fiscal_year": "2012-2013", "student_origin": "Domestic", "headcount_ft_fall": 15279}, {"college_name": "Algonquin College", "fiscal_year": "2012-2013", "student_origin": "International", "headcount_ft_fall": 789}, {"college_name": "Algonquin College", "fiscal_year": "2013-2014", "student_origin": "Domestic", "headcount_ft_fall": 15911}, {"college_name": "Algonquin College", "fiscal_year": "2013-2014", "student_origin": "International", "headcount_ft_fall": 933}, {"college_name": "Algonquin College", "fiscal_year": "2014-2015", "student_origin": "Domestic", "headcount_ft_fall": 15873}, {"college_name": "Algonquin College", "fiscal_year": "2014-2015", "student_origin": "International", "headcount_ft_fall": 1152}, {"college_name": "Algonquin College", "fiscal_year": "2015-2016", "student_origin": "Domestic", "headcount_ft_fall": 16133}, {"college_name": "Algonquin College", "fiscal_year": "2015-2016", "student_origin": "International", "headcount_ft_fall": 1302}, {"college_name": "Algonquin College", "fiscal_year": "2016-2017", "student_origin": "Domestic", "headcount_ft_fall": 15802}, {"college_name": "Algonquin College", "fiscal_year": "2016-2017", "student_origin": "International", "headcount_ft_fall": 1583}, {"college_name": "Algonquin College", "fiscal_year": "2017-2018", "student_origin": "Domestic", "headcount_ft_fall": 16126}, {"college_name": "Algonquin College", "fiscal_year": "2017-2018", "student_origin": "International", "headcount_ft_fall": 2205}, {"college_name": "Algonquin College", "fiscal_year": "2018-2019", "student_origin": "Domestic", "headcount_ft_fall": 16257}, {"college_name": "Algonquin College", "fiscal_year": "2018-2019", "student_origin": "International", "headcount_ft_fall": 3128}, {"college_name": "Algonquin College", "fiscal_year": "2019-2020", "student_origin": "Domestic", "headcount_ft_fall": 15953}, {"college_name": "Algonquin College", "fiscal_year": "2019-2020", "student_origin": "International", "headcount_ft_fall": 3880}, {"college_name": "Algonquin College", "fiscal_year": "2020-2021", "student_origin": "Domestic", "headcount_ft_fall": 15153}, {"college_name": "Algonquin College", "fiscal_year": "2020-2021", "student_origin": "International", "headcount_ft_fall": 3068}, {"college_name": "Algonquin College", "fiscal_year": "2021-2022", "student_origin": "Domestic", "headcount_ft_fall": 14373}, {"college_name": "Algonquin College", "fiscal_year": "2021-2022", "student_origin": "International", "headcount_ft_fall": 2543}, {"college_name": "Algonquin College", "fiscal_year": "2022-2023", "student_origin": "Domestic", "headcount_ft_fall": 14127}, {"college_name": "Algonquin College", "fiscal_year": "2022-2023", "student_origin": "International", "headcount_ft_fall": 3751}, {"college_name": "Algonquin College", "fiscal_year": "2023-2024", "student_origin": "Domestic", "headcount_ft_fall": 14191}, {"college_name": "Algonquin College", "fiscal_year": "2023-2024", "student_origin": "International", "headcount_ft_fall": 6910}, {"college_name": "Algonquin College", "fiscal_year": "2024-2025", "student_origin": "Domestic", "headcount_ft_fall": 14605}, {"college_name": "Algonquin College", "fiscal_year": "2024-2025", "student_origin": "International", "headcount_ft_fall": 6787}, {"college_name": "Cambrian College", "fiscal_year": "2012-2013", "student_origin": "Domestic", "headcount_ft_fall": 3966}, {"college_name": "Cambrian College", "fiscal_year": "2012-2013", "student_origin": "International", "headcount_ft_fall": 693}, {"college_name": "Cambrian College", "fiscal_year": "2013-2014", "student_origin": "Domestic", "headcount_ft_fall": 3981}, {"college_name": "Cambrian College", "fiscal_year": "2013-2014", "student_origin": "International", "headcount_ft_fall": 1051}, {"college_name": "Cambrian College", "fiscal_year": "2014-2015", "student_origin": "Domestic", "headcount_ft_fall": 4095}, {"college_name": "Cambrian College", "fiscal_year": "2014-2015", "student_origin": "International", "headcount_ft_fall": 996}, {"college_name": "Cambrian College", "fiscal_year": "2015-2016", "student_origin": "Domestic", "headcount_ft_fall": 3840}, {"college_name": "Cambrian College", "fiscal_year": "2015-2016", "student_origin": "International", "headcount_ft_fall": 1722}, {"college_name": "Cambrian College", "fiscal_year": "2016-2017", "student_origin": "Domestic", "headcount_ft_fall": 3795}, {"college_name": "Cambrian College", "fiscal_year": "2016-2017", "student_origin": "International", "headcount_ft_fall": 2038}, {"college_name": "Cambrian College", "fiscal_year": "2017-2018", "student_origin": "Domestic", "headcount_ft_fall": 3771}, {"college_name": "Cambrian College", "fiscal_year": "2017-2018", "student_origin": "International", "headcount_ft_fall": 2689}, {"college_name": "Cambrian College", "fiscal_year": "2018-2019", "student_origin": "Domestic", "headcount_ft_fall": 3496}, {"college_name": "Cambrian College", "fiscal_year": "2018-2019", "student_origin": "International", "headcount_ft_fall": 2727}, {"college_name": "Cambrian College", "fiscal_year": "2019-2020", "student_origin": "Domestic", "headcount_ft_fall": 3207}, {"college_name": "Cambrian College", "fiscal_year": "2019-2020", "student_origin": "International", "headcount_ft_fall": 3405}, {"college_name": "Cambrian College", "fiscal_year": "2020-2021", "student_origin": "Domestic", "headcount_ft_fall": 3162}, {"college_name": "Cambrian College", "fiscal_year": "2020-2021", "student_origin": "International", "headcount_ft_fall": 4185}, {"college_name": "Cambrian College", "fiscal_year": "2021-2022", "student_origin": "Domestic", "headcount_ft_fall": 3172}, {"college_name": "Cambrian College", "fiscal_year": "2021-2022", "student_origin": "International", "headcount_ft_fall": 4110}, {"college_name": "Cambrian College", "fiscal_year": "2022-2023", "student_origin": "Domestic", "headcount_ft_fall": 2854}, {"college_name": "Cambrian College", "fiscal_year": "2022-2023", "student_origin": "International", "headcount_ft_fall": 4900}, {"college_name": "Cambrian College", "fiscal_year": "2023-2024", "student_origin": "Domestic", "headcount_ft_fall": 2845}, {"college_name": "Cambrian College", "fiscal_year": "2023-2024", "student_origin": "International", "headcount_ft_fall": 8456}, {"college_name": "Cambrian College", "fiscal_year": "2024-2025", "student_origin": "Domestic", "headcount_ft_fall": 3202}, {"college_name": "Cambrian College", "fiscal_year": "2024-2025", "student_origin": "International", "headcount_ft_fall": 8115}, {"college_name": "Canadore College", "fiscal_year": "2012-2013", "student_origin": "Domestic", "headcount_ft_fall": 2434}, {"college_name": "Canadore College", "fiscal_year": "2012-2013", "student_origin": "International", "headcount_ft_fall": 118}, {"college_name": "Canadore College", "fiscal_year": "2013-2014", "student_origin": "Domestic", "headcount_ft_fall": 2456}, {"college_name": "Canadore College", "fiscal_year": "2013-2014", "student_origin": "International", "headcount_ft_fall": 149}, {"college_name": "Canadore College", "fiscal_year": "2014-2015", "student_origin": "Domestic", "headcount_ft_fall": 2459}, {"college_name": "Canadore College", "fiscal_year": "2014-2015", "student_origin": "International", "headcount_ft_fall": 206}, {"college_name": "Canadore College", "fiscal_year": "2015-2016", "student_origin": "Domestic", "headcount_ft_fall": 2358}, {"college_name": "Canadore College", "fiscal_year": "2015-2016", "student_origin": "International", "headcount_ft_fall": 377}, {"college_name": "Canadore College", "fiscal_year": "2016-2017", "student_origin": "Domestic", "headcount_ft_fall": 2337}, {"college_name": "Canadore College", "fiscal_year": "2016-2017", "student_origin": "International", "headcount_ft_fall": 1507}, {"college_name": "Canadore College", "fiscal_year": "2017-2018", "student_origin": "Domestic", "headcount_ft_fall": 2406}, {"college_name": "Canadore College", "fiscal_year": "2017-2018", "student_origin": "International", "headcount_ft_fall": 2259}, {"college_name": "Canadore College", "fiscal_year": "2018-2019", "student_origin": "Domestic", "headcount_ft_fall": 2551}, {"college_name": "Canadore College", "fiscal_year": "2018-2019", "student_origin": "International", "headcount_ft_fall": 2341}, {"college_name": "Canadore College", "fiscal_year": "2019-2020", "student_origin": "Domestic", "headcount_ft_fall": 2534}, {"college_name": "Canadore College", "fiscal_year": "2019-2020", "student_origin": "International", "headcount_ft_fall": 2442}, {"college_name": "Canadore College", "fiscal_year": "2020-2021", "student_origin": "Domestic", "headcount_ft_fall": 2386}, {"college_name": "Canadore College", "fiscal_year": "2020-2021", "student_origin": "International", "headcount_ft_fall": 5163}, {"college_name": "Canadore College", "fiscal_year": "2021-2022", "student_origin": "Domestic", "headcount_ft_fall": 2253}, {"college_name": "Canadore College", "fiscal_year": "2021-2022", "student_origin": "International", "headcount_ft_fall": 5834}, {"college_name": "Canadore College", "fiscal_year": "2022-2023", "student_origin": "Domestic", "headcount_ft_fall": 2186}, {"college_name": "Canadore College", "fiscal_year": "2022-2023", "student_origin": "International", "headcount_ft_fall": 5741}, {"college_name": "Canadore College", "fiscal_year": "2023-2024", "student_origin": "Domestic", "headcount_ft_fall": 2329}, {"college_name": "Canadore College", "fiscal_year": "2023-2024", "student_origin": "International", "headcount_ft_fall": 7008}, {"college_name": "Canadore College", "fiscal_year": "2024-2025", "student_origin": "Domestic", "headcount_ft_fall": 2294}, {"college_name": "Canadore College", "fiscal_year": "2024-2025", "student_origin": "International", "headcount_ft_fall": 6824}, {"college_name": "Centennial College", "fiscal_year": "2012-2013", "student_origin": "Domestic", "headcount_ft_fall": 9807}, {"college_name": "Centennial College", "fiscal_year": "2012-2013", "student_origin": "International", "headcount_ft_fall": 3509}, {"college_name": "Centennial College", "fiscal_year": "2013-2014", "student_origin": "Domestic", "headcount_ft_fall": 10063}, {"college_name": "Centennial College", "fiscal_year": "2013-2014", "student_origin": "International", "headcount_ft_fall": 3796}, {"college_name": "Centennial College", "fiscal_year": "2014-2015", "student_origin": "Domestic", "headcount_ft_fall": 9744}, {"college_name": "Centennial College", "fiscal_year": "2014-2015", "student_origin": "International", "headcount_ft_fall": 4549}, {"college_name": "Centennial College", "fiscal_year": "2015-2016", "student_origin": "Domestic", "headcount_ft_fall": 9581}, {"college_name": "Centennial College", "fiscal_year": "2015-2016", "student_origin": "International", "headcount_ft_fall": 5374}, {"college_name": "Centennial College", "fiscal_year": "2016-2017", "student_origin": "Domestic", "headcount_ft_fall": 9479}, {"college_name": "Centennial College", "fiscal_year": "2016-2017", "student_origin": "International", "headcount_ft_fall": 6123}, {"college_name": "Centennial College", "fiscal_year": "2017-2018", "student_origin": "Domestic", "headcount_ft_fall": 9755}, {"college_name": "Centennial College", "fiscal_year": "2017-2018", "student_origin": "International", "headcount_ft_fall": 8269}, {"college_name": "Centennial College", "fiscal_year": "2018-2019", "student_origin": "Domestic", "headcount_ft_fall": 10011}, {"college_name": "Centennial College", "fiscal_year": "2018-2019", "student_origin": "International", "headcount_ft_fall": 10035}, {"college_name": "Centennial College", "fiscal_year": "2019-2020", "student_origin": "Domestic", "headcount_ft_fall": 9822}, {"college_name": "Centennial College", "fiscal_year": "2019-2020", "student_origin": "International", "headcount_ft_fall": 10280}, {"college_name": "Centennial College", "fiscal_year": "2020-2021", "student_origin": "Domestic", "headcount_ft_fall": 9751}, {"college_name": "Centennial College", "fiscal_year": "2020-2021", "student_origin": "International", "headcount_ft_fall": 7925}, {"college_name": "Centennial College", "fiscal_year": "2021-2022", "student_origin": "Domestic", "headcount_ft_fall": 9671}, {"college_name": "Centennial College", "fiscal_year": "2021-2022", "student_origin": "International", "headcount_ft_fall": 7501}, {"college_name": "Centennial College", "fiscal_year": "2022-2023", "student_origin": "Domestic", "headcount_ft_fall": 9231}, {"college_name": "Centennial College", "fiscal_year": "2022-2023", "student_origin": "International", "headcount_ft_fall": 12456}, {"college_name": "Centennial College", "fiscal_year": "2023-2024", "student_origin": "Domestic", "headcount_ft_fall": 9462}, {"college_name": "Centennial College", "fiscal_year": "2023-2024", "student_origin": "International", "headcount_ft_fall": 14769}, {"college_name": "Centennial College", "fiscal_year": "2024-2025", "student_origin": "Domestic", "headcount_ft_fall": 10001}, {"college_name": "Centennial College", "fiscal_year": "2024-2025", "student_origin": "International", "headcount_ft_fall": 10416}, {"college_name": "Coll\u00e8ge Bor\u00e9al", "fiscal_year": "2012-2013", "student_origin": "Domestic", "headcount_ft_fall": 1549}, {"college_name": "Coll\u00e8ge Bor\u00e9al", "fiscal_year": "2012-2013", "student_origin": "International", "headcount_ft_fall": 15}, {"college_name": "Coll\u00e8ge Bor\u00e9al", "fiscal_year": "2013-2014", "student_origin": "Domestic", "headcount_ft_fall": 1510}, {"college_name": "Coll\u00e8ge Bor\u00e9al", "fiscal_year": "2013-2014", "student_origin": "International", "headcount_ft_fall": 20}, {"college_name": "Coll\u00e8ge Bor\u00e9al", "fiscal_year": "2014-2015", "student_origin": "Domestic", "headcount_ft_fall": 1468}, {"college_name": "Coll\u00e8ge Bor\u00e9al", "fiscal_year": "2014-2015", "student_origin": "International", "headcount_ft_fall": 24}, {"college_name": "Coll\u00e8ge Bor\u00e9al", "fiscal_year": "2015-2016", "student_origin": "Domestic", "headcount_ft_fall": 1425}, {"college_name": "Coll\u00e8ge Bor\u00e9al", "fiscal_year": "2015-2016", "student_origin": "International", "headcount_ft_fall": 28}, {"college_name": "Coll\u00e8ge Bor\u00e9al", "fiscal_year": "2016-2017", "student_origin": "Domestic", "headcount_ft_fall": 1292}, {"college_name": "Coll\u00e8ge Bor\u00e9al", "fiscal_year": "2016-2017", "student_origin": "International", "headcount_ft_fall": 30}, {"college_name": "Coll\u00e8ge Bor\u00e9al", "fiscal_year": "2017-2018", "student_origin": "Domestic", "headcount_ft_fall": 1301}, {"college_name": "Coll\u00e8ge Bor\u00e9al", "fiscal_year": "2017-2018", "student_origin": "International", "headcount_ft_fall": 39}, {"college_name": "Coll\u00e8ge Bor\u00e9al", "fiscal_year": "2018-2019", "student_origin": "Domestic", "headcount_ft_fall": 1238}, {"college_name": "Coll\u00e8ge Bor\u00e9al", "fiscal_year": "2018-2019", "student_origin": "International", "headcount_ft_fall": 78}, {"college_name": "Coll\u00e8ge Bor\u00e9al", "fiscal_year": "2019-2020", "student_origin": "Domestic", "headcount_ft_fall": 1203}, {"college_name": "Coll\u00e8ge Bor\u00e9al", "fiscal_year": "2019-2020", "student_origin": "International", "headcount_ft_fall": 117}, {"college_name": "Coll\u00e8ge Bor\u00e9al", "fiscal_year": "2020-2021", "student_origin": "Domestic", "headcount_ft_fall": 1137}, {"college_name": "Coll\u00e8ge Bor\u00e9al", "fiscal_year": "2020-2021", "student_origin": "International", "headcount_ft_fall": 126}, {"college_name": "Coll\u00e8ge Bor\u00e9al", "fiscal_year": "2021-2022", "student_origin": "Domestic", "headcount_ft_fall": 954}, {"college_name": "Coll\u00e8ge Bor\u00e9al", "fiscal_year": "2021-2022", "student_origin": "International", "headcount_ft_fall": 178}, {"college_name": "Coll\u00e8ge Bor\u00e9al", "fiscal_year": "2022-2023", "student_origin": "Domestic", "headcount_ft_fall": 917}, {"college_name": "Coll\u00e8ge Bor\u00e9al", "fiscal_year": "2022-2023", "student_origin": "International", "headcount_ft_fall": 393}, {"college_name": "Coll\u00e8ge Bor\u00e9al", "fiscal_year": "2023-2024", "student_origin": "Domestic", "headcount_ft_fall": 1003}, {"college_name": "Coll\u00e8ge Bor\u00e9al", "fiscal_year": "2023-2024", "student_origin": "International", "headcount_ft_fall": 751}, {"college_name": "Coll\u00e8ge Bor\u00e9al", "fiscal_year": "2024-2025", "student_origin": "Domestic", "headcount_ft_fall": 1161}, {"college_name": "Coll\u00e8ge Bor\u00e9al", "fiscal_year": "2024-2025", "student_origin": "International", "headcount_ft_fall": 1019}, {"college_name": "Conestoga College", "fiscal_year": "2012-2013", "student_origin": "Domestic", "headcount_ft_fall": 9678}, {"college_name": "Conestoga College", "fiscal_year": "2012-2013", "student_origin": "International", "headcount_ft_fall": 783}, {"college_name": "Conestoga College", "fiscal_year": "2013-2014", "student_origin": "Domestic", "headcount_ft_fall": 10186}, {"college_name": "Conestoga College", "fiscal_year": "2013-2014", "student_origin": "International", "headcount_ft_fall": 620}, {"college_name": "Conestoga College", "fiscal_year": "2014-2015", "student_origin": "Domestic", "headcount_ft_fall": 10251}, {"college_name": "Conestoga College", "fiscal_year": "2014-2015", "student_origin": "International", "headcount_ft_fall": 753}, {"college_name": "Conestoga College", "fiscal_year": "2015-2016", "student_origin": "Domestic", "headcount_ft_fall": 10466}, {"college_name": "Conestoga College", "fiscal_year": "2015-2016", "student_origin": "International", "headcount_ft_fall": 1026}, {"college_name": "Conestoga College", "fiscal_year": "2016-2017", "student_origin": "Domestic", "headcount_ft_fall": 10278}, {"college_name": "Conestoga College", "fiscal_year": "2016-2017", "student_origin": "International", "headcount_ft_fall": 1373}, {"college_name": "Conestoga College", "fiscal_year": "2017-2018", "student_origin": "Domestic", "headcount_ft_fall": 10201}, {"college_name": "Conestoga College", "fiscal_year": "2017-2018", "student_origin": "International", "headcount_ft_fall": 2344}, {"college_name": "Conestoga College", "fiscal_year": "2018-2019", "student_origin": "Domestic", "headcount_ft_fall": 10309}, {"college_name": "Conestoga College", "fiscal_year": "2018-2019", "student_origin": "International", "headcount_ft_fall": 5077}, {"college_name": "Conestoga College", "fiscal_year": "2019-2020", "student_origin": "Domestic", "headcount_ft_fall": 10147}, {"college_name": "Conestoga College", "fiscal_year": "2019-2020", "student_origin": "International", "headcount_ft_fall": 6798}, {"college_name": "Conestoga College", "fiscal_year": "2020-2021", "student_origin": "Domestic", "headcount_ft_fall": 9704}, {"college_name": "Conestoga College", "fiscal_year": "2020-2021", "student_origin": "International", "headcount_ft_fall": 8453}, {"college_name": "Conestoga College", "fiscal_year": "2021-2022", "student_origin": "Domestic", "headcount_ft_fall": 9735}, {"college_name": "Conestoga College", "fiscal_year": "2021-2022", "student_origin": "International", "headcount_ft_fall": 12797}, {"college_name": "Conestoga College", "fiscal_year": "2022-2023", "student_origin": "Domestic", "headcount_ft_fall": 8847}, {"college_name": "Conestoga College", "fiscal_year": "2022-2023", "student_origin": "International", "headcount_ft_fall": 16391}, {"college_name": "Conestoga College", "fiscal_year": "2023-2024", "student_origin": "Domestic", "headcount_ft_fall": 9377}, {"college_name": "Conestoga College", "fiscal_year": "2023-2024", "student_origin": "International", "headcount_ft_fall": 32016}, {"college_name": "Conestoga College", "fiscal_year": "2024-2025", "student_origin": "Domestic", "headcount_ft_fall": 10023}, {"college_name": "Conestoga College", "fiscal_year": "2024-2025", "student_origin": "International", "headcount_ft_fall": 23298}, {"college_name": "Confederation College", "fiscal_year": "2012-2013", "student_origin": "Domestic", "headcount_ft_fall": 3133}, {"college_name": "Confederation College", "fiscal_year": "2012-2013", "student_origin": "International", "headcount_ft_fall": 93}, {"college_name": "Confederation College", "fiscal_year": "2013-2014", "student_origin": "Domestic", "headcount_ft_fall": 3067}, {"college_name": "Confederation College", "fiscal_year": "2013-2014", "student_origin": "International", "headcount_ft_fall": 177}, {"college_name": "Confederation College", "fiscal_year": "2014-2015", "student_origin": "Domestic", "headcount_ft_fall": 3107}, {"college_name": "Confederation College", "fiscal_year": "2014-2015", "student_origin": "International", "headcount_ft_fall": 276}, {"college_name": "Confederation College", "fiscal_year": "2015-2016", "student_origin": "Domestic", "headcount_ft_fall": 3037}, {"college_name": "Confederation College", "fiscal_year": "2015-2016", "student_origin": "International", "headcount_ft_fall": 362}, {"college_name": "Confederation College", "fiscal_year": "2016-2017", "student_origin": "Domestic", "headcount_ft_fall": 2924}, {"college_name": "Confederation College", "fiscal_year": "2016-2017", "student_origin": "International", "headcount_ft_fall": 387}, {"college_name": "Confederation College", "fiscal_year": "2017-2018", "student_origin": "Domestic", "headcount_ft_fall": 2836}, {"college_name": "Confederation College", "fiscal_year": "2017-2018", "student_origin": "International", "headcount_ft_fall": 428}, {"college_name": "Confederation College", "fiscal_year": "2018-2019", "student_origin": "Domestic", "headcount_ft_fall": 2702}, {"college_name": "Confederation College", "fiscal_year": "2018-2019", "student_origin": "International", "headcount_ft_fall": 658}, {"college_name": "Confederation College", "fiscal_year": "2019-2020", "student_origin": "Domestic", "headcount_ft_fall": 2462}, {"college_name": "Confederation College", "fiscal_year": "2019-2020", "student_origin": "International", "headcount_ft_fall": 788}, {"college_name": "Confederation College", "fiscal_year": "2020-2021", "student_origin": "Domestic", "headcount_ft_fall": 2229}, {"college_name": "Confederation College", "fiscal_year": "2020-2021", "student_origin": "International", "headcount_ft_fall": 560}, {"college_name": "Confederation College", "fiscal_year": "2021-2022", "student_origin": "Domestic", "headcount_ft_fall": 2075}, {"college_name": "Confederation College", "fiscal_year": "2021-2022", "student_origin": "International", "headcount_ft_fall": 612}, {"college_name": "Confederation College", "fiscal_year": "2022-2023", "student_origin": "Domestic", "headcount_ft_fall": 1977}, {"college_name": "Confederation College", "fiscal_year": "2022-2023", "student_origin": "International", "headcount_ft_fall": 1054}, {"college_name": "Confederation College", "fiscal_year": "2023-2024", "student_origin": "Domestic", "headcount_ft_fall": 2060}, {"college_name": "Confederation College", "fiscal_year": "2023-2024", "student_origin": "International", "headcount_ft_fall": 1595}, {"college_name": "Confederation College", "fiscal_year": "2024-2025", "student_origin": "Domestic", "headcount_ft_fall": 2186}, {"college_name": "Confederation College", "fiscal_year": "2024-2025", "student_origin": "International", "headcount_ft_fall": 1462}, {"college_name": "Durham College", "fiscal_year": "2012-2013", "student_origin": "Domestic", "headcount_ft_fall": 8522}, {"college_name": "Durham College", "fiscal_year": "2012-2013", "student_origin": "International", "headcount_ft_fall": 297}, {"college_name": "Durham College", "fiscal_year": "2013-2014", "student_origin": "Domestic", "headcount_ft_fall": 9305}, {"college_name": "Durham College", "fiscal_year": "2013-2014", "student_origin": "International", "headcount_ft_fall": 335}, {"college_name": "Durham College", "fiscal_year": "2014-2015", "student_origin": "Domestic", "headcount_ft_fall": 9435}, {"college_name": "Durham College", "fiscal_year": "2014-2015", "student_origin": "International", "headcount_ft_fall": 453}, {"college_name": "Durham College", "fiscal_year": "2015-2016", "student_origin": "Domestic", "headcount_ft_fall": 9506}, {"college_name": "Durham College", "fiscal_year": "2015-2016", "student_origin": "International", "headcount_ft_fall": 497}, {"college_name": "Durham College", "fiscal_year": "2016-2017", "student_origin": "Domestic", "headcount_ft_fall": 9503}, {"college_name": "Durham College", "fiscal_year": "2016-2017", "student_origin": "International", "headcount_ft_fall": 601}, {"college_name": "Durham College", "fiscal_year": "2017-2018", "student_origin": "Domestic", "headcount_ft_fall": 9786}, {"college_name": "Durham College", "fiscal_year": "2017-2018", "student_origin": "International", "headcount_ft_fall": 1087}, {"college_name": "Durham College", "fiscal_year": "2018-2019", "student_origin": "Domestic", "headcount_ft_fall": 9777}, {"college_name": "Durham College", "fiscal_year": "2018-2019", "student_origin": "International", "headcount_ft_fall": 1847}, {"college_name": "Durham College", "fiscal_year": "2019-2020", "student_origin": "Domestic", "headcount_ft_fall": 9679}, {"college_name": "Durham College", "fiscal_year": "2019-2020", "student_origin": "International", "headcount_ft_fall": 1987}, {"college_name": "Durham College", "fiscal_year": "2020-2021", "student_origin": "Domestic", "headcount_ft_fall": 9091}, {"college_name": "Durham College", "fiscal_year": "2020-2021", "student_origin": "International", "headcount_ft_fall": 1472}, {"college_name": "Durham College", "fiscal_year": "2021-2022", "student_origin": "Domestic", "headcount_ft_fall": 8522}, {"college_name": "Durham College", "fiscal_year": "2021-2022", "student_origin": "International", "headcount_ft_fall": 1926}, {"college_name": "Durham College", "fiscal_year": "2022-2023", "student_origin": "Domestic", "headcount_ft_fall": 7935}, {"college_name": "Durham College", "fiscal_year": "2022-2023", "student_origin": "International", "headcount_ft_fall": 2482}, {"college_name": "Durham College", "fiscal_year": "2023-2024", "student_origin": "Domestic", "headcount_ft_fall": 8659}, {"college_name": "Durham College", "fiscal_year": "2023-2024", "student_origin": "International", "headcount_ft_fall": 3883}, {"college_name": "Durham College", "fiscal_year": "2024-2025", "student_origin": "Domestic", "headcount_ft_fall": 9193}, {"college_name": "Durham College", "fiscal_year": "2024-2025", "student_origin": "International", "headcount_ft_fall": 4177}, {"college_name": "Fanshawe College", "fiscal_year": "2012-2013", "student_origin": "Domestic", "headcount_ft_fall": 13182}, {"college_name": "Fanshawe College", "fiscal_year": "2012-2013", "student_origin": "International", "headcount_ft_fall": 1046}, {"college_name": "Fanshawe College", "fiscal_year": "2013-2014", "student_origin": "Domestic", "headcount_ft_fall": 13310}, {"college_name": "Fanshawe College", "fiscal_year": "2013-2014", "student_origin": "International", "headcount_ft_fall": 1339}, {"college_name": "Fanshawe College", "fiscal_year": "2014-2015", "student_origin": "Domestic", "headcount_ft_fall": 13002}, {"college_name": "Fanshawe College", "fiscal_year": "2014-2015", "student_origin": "International", "headcount_ft_fall": 1468}, {"college_name": "Fanshawe College", "fiscal_year": "2015-2016", "student_origin": "Domestic", "headcount_ft_fall": 13029}, {"college_name": "Fanshawe College", "fiscal_year": "2015-2016", "student_origin": "International", "headcount_ft_fall": 1652}, {"college_name": "Fanshawe College", "fiscal_year": "2016-2017", "student_origin": "Domestic", "headcount_ft_fall": 13006}, {"college_name": "Fanshawe College", "fiscal_year": "2016-2017", "student_origin": "International", "headcount_ft_fall": 2207}, {"college_name": "Fanshawe College", "fiscal_year": "2017-2018", "student_origin": "Domestic", "headcount_ft_fall": 13198}, {"college_name": "Fanshawe College", "fiscal_year": "2017-2018", "student_origin": "International", "headcount_ft_fall": 3471}, {"college_name": "Fanshawe College", "fiscal_year": "2018-2019", "student_origin": "Domestic", "headcount_ft_fall": 13232}, {"college_name": "Fanshawe College", "fiscal_year": "2018-2019", "student_origin": "International", "headcount_ft_fall": 4918}, {"college_name": "Fanshawe College", "fiscal_year": "2019-2020", "student_origin": "Domestic", "headcount_ft_fall": 12758}, {"college_name": "Fanshawe College", "fiscal_year": "2019-2020", "student_origin": "International", "headcount_ft_fall": 6072}, {"college_name": "Fanshawe College", "fiscal_year": "2020-2021", "student_origin": "Domestic", "headcount_ft_fall": 12425}, {"college_name": "Fanshawe College", "fiscal_year": "2020-2021", "student_origin": "International", "headcount_ft_fall": 5210}, {"college_name": "Fanshawe College", "fiscal_year": "2021-2022", "student_origin": "Domestic", "headcount_ft_fall": 11966}, {"college_name": "Fanshawe College", "fiscal_year": "2021-2022", "student_origin": "International", "headcount_ft_fall": 5444}, {"college_name": "Fanshawe College", "fiscal_year": "2022-2023", "student_origin": "Domestic", "headcount_ft_fall": 11262}, {"college_name": "Fanshawe College", "fiscal_year": "2022-2023", "student_origin": "International", "headcount_ft_fall": 7309}, {"college_name": "Fanshawe College", "fiscal_year": "2023-2024", "student_origin": "Domestic", "headcount_ft_fall": 11818}, {"college_name": "Fanshawe College", "fiscal_year": "2023-2024", "student_origin": "International", "headcount_ft_fall": 10884}, {"college_name": "Fanshawe College", "fiscal_year": "2024-2025", "student_origin": "Domestic", "headcount_ft_fall": 12881}, {"college_name": "Fanshawe College", "fiscal_year": "2024-2025", "student_origin": "International", "headcount_ft_fall": 10298}, {"college_name": "George Brown College", "fiscal_year": "2012-2013", "student_origin": "Domestic", "headcount_ft_fall": 15308}, {"college_name": "George Brown College", "fiscal_year": "2012-2013", "student_origin": "International", "headcount_ft_fall": 1945}, {"college_name": "George Brown College", "fiscal_year": "2013-2014", "student_origin": "Domestic", "headcount_ft_fall": 16355}, {"college_name": "George Brown College", "fiscal_year": "2013-2014", "student_origin": "International", "headcount_ft_fall": 2415}, {"college_name": "George Brown College", "fiscal_year": "2014-2015", "student_origin": "Domestic", "headcount_ft_fall": 17194}, {"college_name": "George Brown College", "fiscal_year": "2014-2015", "student_origin": "International", "headcount_ft_fall": 2697}, {"college_name": "George Brown College", "fiscal_year": "2015-2016", "student_origin": "Domestic", "headcount_ft_fall": 17336}, {"college_name": "George Brown College", "fiscal_year": "2015-2016", "student_origin": "International", "headcount_ft_fall": 3099}, {"college_name": "George Brown College", "fiscal_year": "2016-2017", "student_origin": "Domestic", "headcount_ft_fall": 16727}, {"college_name": "George Brown College", "fiscal_year": "2016-2017", "student_origin": "International", "headcount_ft_fall": 3462}, {"college_name": "George Brown College", "fiscal_year": "2017-2018", "student_origin": "Domestic", "headcount_ft_fall": 16822}, {"college_name": "George Brown College", "fiscal_year": "2017-2018", "student_origin": "International", "headcount_ft_fall": 4186}, {"college_name": "George Brown College", "fiscal_year": "2018-2019", "student_origin": "Domestic", "headcount_ft_fall": 16393}, {"college_name": "George Brown College", "fiscal_year": "2018-2019", "student_origin": "International", "headcount_ft_fall": 5028}, {"college_name": "George Brown College", "fiscal_year": "2019-2020", "student_origin": "Domestic", "headcount_ft_fall": 15710}, {"college_name": "George Brown College", "fiscal_year": "2019-2020", "student_origin": "International", "headcount_ft_fall": 5431}, {"college_name": "George Brown College", "fiscal_year": "2020-2021", "student_origin": "Domestic", "headcount_ft_fall": 13754}, {"college_name": "George Brown College", "fiscal_year": "2020-2021", "student_origin": "International", "headcount_ft_fall": 4871}, {"college_name": "George Brown College", "fiscal_year": "2021-2022", "student_origin": "Domestic", "headcount_ft_fall": 13303}, {"college_name": "George Brown College", "fiscal_year": "2021-2022", "student_origin": "International", "headcount_ft_fall": 4938}, {"college_name": "George Brown College", "fiscal_year": "2022-2023", "student_origin": "Domestic", "headcount_ft_fall": 12094}, {"college_name": "George Brown College", "fiscal_year": "2022-2023", "student_origin": "International", "headcount_ft_fall": 6372}, {"college_name": "George Brown College", "fiscal_year": "2023-2024", "student_origin": "Domestic", "headcount_ft_fall": 12427}, {"college_name": "George Brown College", "fiscal_year": "2023-2024", "student_origin": "International", "headcount_ft_fall": 9284}, {"college_name": "George Brown College", "fiscal_year": "2024-2025", "student_origin": "Domestic", "headcount_ft_fall": 12933}, {"college_name": "George Brown College", "fiscal_year": "2024-2025", "student_origin": "International", "headcount_ft_fall": 8789}, {"college_name": "Georgian College", "fiscal_year": "2012-2013", "student_origin": "Domestic", "headcount_ft_fall": 9140}, {"college_name": "Georgian College", "fiscal_year": "2012-2013", "student_origin": "International", "headcount_ft_fall": 547}, {"college_name": "Georgian College", "fiscal_year": "2013-2014", "student_origin": "Domestic", "headcount_ft_fall": 9509}, {"college_name": "Georgian College", "fiscal_year": "2013-2014", "student_origin": "International", "headcount_ft_fall": 605}, {"college_name": "Georgian College", "fiscal_year": "2014-2015", "student_origin": "Domestic", "headcount_ft_fall": 9313}, {"college_name": "Georgian College", "fiscal_year": "2014-2015", "student_origin": "International", "headcount_ft_fall": 820}, {"college_name": "Georgian College", "fiscal_year": "2015-2016", "student_origin": "Domestic", "headcount_ft_fall": 8951}, {"college_name": "Georgian College", "fiscal_year": "2015-2016", "student_origin": "International", "headcount_ft_fall": 1004}, {"college_name": "Georgian College", "fiscal_year": "2016-2017", "student_origin": "Domestic", "headcount_ft_fall": 8783}, {"college_name": "Georgian College", "fiscal_year": "2016-2017", "student_origin": "International", "headcount_ft_fall": 1286}, {"college_name": "Georgian College", "fiscal_year": "2017-2018", "student_origin": "Domestic", "headcount_ft_fall": 8852}, {"college_name": "Georgian College", "fiscal_year": "2017-2018", "student_origin": "International", "headcount_ft_fall": 1967}, {"college_name": "Georgian College", "fiscal_year": "2018-2019", "student_origin": "Domestic", "headcount_ft_fall": 8242}, {"college_name": "Georgian College", "fiscal_year": "2018-2019", "student_origin": "International", "headcount_ft_fall": 3109}, {"college_name": "Georgian College", "fiscal_year": "2019-2020", "student_origin": "Domestic", "headcount_ft_fall": 7800}, {"college_name": "Georgian College", "fiscal_year": "2019-2020", "student_origin": "International", "headcount_ft_fall": 3753}, {"college_name": "Georgian College", "fiscal_year": "2020-2021", "student_origin": "Domestic", "headcount_ft_fall": 7337}, {"college_name": "Georgian College", "fiscal_year": "2020-2021", "student_origin": "International", "headcount_ft_fall": 3201}, {"college_name": "Georgian College", "fiscal_year": "2021-2022", "student_origin": "Domestic", "headcount_ft_fall": 6648}, {"college_name": "Georgian College", "fiscal_year": "2021-2022", "student_origin": "International", "headcount_ft_fall": 3595}, {"college_name": "Georgian College", "fiscal_year": "2022-2023", "student_origin": "Domestic", "headcount_ft_fall": 5540}, {"college_name": "Georgian College", "fiscal_year": "2022-2023", "student_origin": "International", "headcount_ft_fall": 8191}, {"college_name": "Georgian College", "fiscal_year": "2023-2024", "student_origin": "Domestic", "headcount_ft_fall": 5771}, {"college_name": "Georgian College", "fiscal_year": "2023-2024", "student_origin": "International", "headcount_ft_fall": 10452}, {"college_name": "Georgian College", "fiscal_year": "2024-2025", "student_origin": "Domestic", "headcount_ft_fall": 6711}, {"college_name": "Georgian College", "fiscal_year": "2024-2025", "student_origin": "International", "headcount_ft_fall": 8186}, {"college_name": "Humber College", "fiscal_year": "2012-2013", "student_origin": "Domestic", "headcount_ft_fall": 20154}, {"college_name": "Humber College", "fiscal_year": "2012-2013", "student_origin": "International", "headcount_ft_fall": 2979}, {"college_name": "Humber College", "fiscal_year": "2013-2014", "student_origin": "Domestic", "headcount_ft_fall": 20945}, {"college_name": "Humber College", "fiscal_year": "2013-2014", "student_origin": "International", "headcount_ft_fall": 2993}, {"college_name": "Humber College", "fiscal_year": "2014-2015", "student_origin": "Domestic", "headcount_ft_fall": 20742}, {"college_name": "Humber College", "fiscal_year": "2014-2015", "student_origin": "International", "headcount_ft_fall": 3081}, {"college_name": "Humber College", "fiscal_year": "2015-2016", "student_origin": "Domestic", "headcount_ft_fall": 21512}, {"college_name": "Humber College", "fiscal_year": "2015-2016", "student_origin": "International", "headcount_ft_fall": 3197}, {"college_name": "Humber College", "fiscal_year": "2016-2017", "student_origin": "Domestic", "headcount_ft_fall": 21089}, {"college_name": "Humber College", "fiscal_year": "2016-2017", "student_origin": "International", "headcount_ft_fall": 3810}, {"college_name": "Humber College", "fiscal_year": "2017-2018", "student_origin": "Domestic", "headcount_ft_fall": 21654}, {"college_name": "Humber College", "fiscal_year": "2017-2018", "student_origin": "International", "headcount_ft_fall": 4923}, {"college_name": "Humber College", "fiscal_year": "2018-2019", "student_origin": "Domestic", "headcount_ft_fall": 21148}, {"college_name": "Humber College", "fiscal_year": "2018-2019", "student_origin": "International", "headcount_ft_fall": 5601}, {"college_name": "Humber College", "fiscal_year": "2019-2020", "student_origin": "Domestic", "headcount_ft_fall": 20975}, {"college_name": "Humber College", "fiscal_year": "2019-2020", "student_origin": "International", "headcount_ft_fall": 6121}, {"college_name": "Humber College", "fiscal_year": "2020-2021", "student_origin": "Domestic", "headcount_ft_fall": 19962}, {"college_name": "Humber College", "fiscal_year": "2020-2021", "student_origin": "International", "headcount_ft_fall": 5226}, {"college_name": "Humber College", "fiscal_year": "2021-2022", "student_origin": "Domestic", "headcount_ft_fall": 18239}, {"college_name": "Humber College", "fiscal_year": "2021-2022", "student_origin": "International", "headcount_ft_fall": 5723}, {"college_name": "Humber College", "fiscal_year": "2022-2023", "student_origin": "Domestic", "headcount_ft_fall": 16116}, {"college_name": "Humber College", "fiscal_year": "2022-2023", "student_origin": "International", "headcount_ft_fall": 7667}, {"college_name": "Humber College", "fiscal_year": "2023-2024", "student_origin": "Domestic", "headcount_ft_fall": 16045}, {"college_name": "Humber College", "fiscal_year": "2023-2024", "student_origin": "International", "headcount_ft_fall": 9809}, {"college_name": "Humber College", "fiscal_year": "2024-2025", "student_origin": "Domestic", "headcount_ft_fall": 16590}, {"college_name": "Humber College", "fiscal_year": "2024-2025", "student_origin": "International", "headcount_ft_fall": 9988}, {"college_name": "La Cit\u00e9 Coll\u00e9giale", "fiscal_year": "2012-2013", "student_origin": "Domestic", "headcount_ft_fall": 4349}, {"college_name": "La Cit\u00e9 Coll\u00e9giale", "fiscal_year": "2012-2013", "student_origin": "International", "headcount_ft_fall": 78}, {"college_name": "La Cit\u00e9 Coll\u00e9giale", "fiscal_year": "2013-2014", "student_origin": "Domestic", "headcount_ft_fall": 4273}, {"college_name": "La Cit\u00e9 Coll\u00e9giale", "fiscal_year": "2013-2014", "student_origin": "International", "headcount_ft_fall": 114}, {"college_name": "La Cit\u00e9 Coll\u00e9giale", "fiscal_year": "2014-2015", "student_origin": "Domestic", "headcount_ft_fall": 4151}, {"college_name": "La Cit\u00e9 Coll\u00e9giale", "fiscal_year": "2014-2015", "student_origin": "International", "headcount_ft_fall": 162}, {"college_name": "La Cit\u00e9 Coll\u00e9giale", "fiscal_year": "2015-2016", "student_origin": "Domestic", "headcount_ft_fall": 4133}, {"college_name": "La Cit\u00e9 Coll\u00e9giale", "fiscal_year": "2015-2016", "student_origin": "International", "headcount_ft_fall": 201}, {"college_name": "La Cit\u00e9 Coll\u00e9giale", "fiscal_year": "2016-2017", "student_origin": "Domestic", "headcount_ft_fall": 4011}, {"college_name": "La Cit\u00e9 Coll\u00e9giale", "fiscal_year": "2016-2017", "student_origin": "International", "headcount_ft_fall": 274}, {"college_name": "La Cit\u00e9 Coll\u00e9giale", "fiscal_year": "2017-2018", "student_origin": "Domestic", "headcount_ft_fall": 4004}, {"college_name": "La Cit\u00e9 Coll\u00e9giale", "fiscal_year": "2017-2018", "student_origin": "International", "headcount_ft_fall": 310}, {"college_name": "La Cit\u00e9 Coll\u00e9giale", "fiscal_year": "2018-2019", "student_origin": "Domestic", "headcount_ft_fall": 4025}, {"college_name": "La Cit\u00e9 Coll\u00e9giale", "fiscal_year": "2018-2019", "student_origin": "International", "headcount_ft_fall": 457}, {"college_name": "La Cit\u00e9 Coll\u00e9giale", "fiscal_year": "2019-2020", "student_origin": "Domestic", "headcount_ft_fall": 3828}, {"college_name": "La Cit\u00e9 Coll\u00e9giale", "fiscal_year": "2019-2020", "student_origin": "International", "headcount_ft_fall": 769}, {"college_name": "La Cit\u00e9 Coll\u00e9giale", "fiscal_year": "2020-2021", "student_origin": "Domestic", "headcount_ft_fall": 3539}, {"college_name": "La Cit\u00e9 Coll\u00e9giale", "fiscal_year": "2020-2021", "student_origin": "International", "headcount_ft_fall": 970}, {"college_name": "La Cit\u00e9 Coll\u00e9giale", "fiscal_year": "2021-2022", "student_origin": "Domestic", "headcount_ft_fall": 3401}, {"college_name": "La Cit\u00e9 Coll\u00e9giale", "fiscal_year": "2021-2022", "student_origin": "International", "headcount_ft_fall": 1366}, {"college_name": "La Cit\u00e9 Coll\u00e9giale", "fiscal_year": "2022-2023", "student_origin": "Domestic", "headcount_ft_fall": 3087}, {"college_name": "La Cit\u00e9 Coll\u00e9giale", "fiscal_year": "2022-2023", "student_origin": "International", "headcount_ft_fall": 1815}, {"college_name": "La Cit\u00e9 Coll\u00e9giale", "fiscal_year": "2023-2024", "student_origin": "Domestic", "headcount_ft_fall": 3184}, {"college_name": "La Cit\u00e9 Coll\u00e9giale", "fiscal_year": "2023-2024", "student_origin": "International", "headcount_ft_fall": 2975}, {"college_name": "La Cit\u00e9 Coll\u00e9giale", "fiscal_year": "2024-2025", "student_origin": "Domestic", "headcount_ft_fall": 3569}, {"college_name": "La Cit\u00e9 Coll\u00e9giale", "fiscal_year": "2024-2025", "student_origin": "International", "headcount_ft_fall": 3106}, {"college_name": "Lambton College", "fiscal_year": "2012-2013", "student_origin": "Domestic", "headcount_ft_fall": 3164}, {"college_name": "Lambton College", "fiscal_year": "2012-2013", "student_origin": "International", "headcount_ft_fall": 320}, {"college_name": "Lambton College", "fiscal_year": "2013-2014", "student_origin": "Domestic", "headcount_ft_fall": 3108}, {"college_name": "Lambton College", "fiscal_year": "2013-2014", "student_origin": "International", "headcount_ft_fall": 181}, {"college_name": "Lambton College", "fiscal_year": "2014-2015", "student_origin": "Domestic", "headcount_ft_fall": 2847}, {"college_name": "Lambton College", "fiscal_year": "2014-2015", "student_origin": "International", "headcount_ft_fall": 269}, {"college_name": "Lambton College", "fiscal_year": "2015-2016", "student_origin": "Domestic", "headcount_ft_fall": 2691}, {"college_name": "Lambton College", "fiscal_year": "2015-2016", "student_origin": "International", "headcount_ft_fall": 779}, {"college_name": "Lambton College", "fiscal_year": "2016-2017", "student_origin": "Domestic", "headcount_ft_fall": 2608}, {"college_name": "Lambton College", "fiscal_year": "2016-2017", "student_origin": "International", "headcount_ft_fall": 784}, {"college_name": "Lambton College", "fiscal_year": "2017-2018", "student_origin": "Domestic", "headcount_ft_fall": 2584}, {"college_name": "Lambton College", "fiscal_year": "2017-2018", "student_origin": "International", "headcount_ft_fall": 1870}, {"college_name": "Lambton College", "fiscal_year": "2018-2019", "student_origin": "Domestic", "headcount_ft_fall": 2427}, {"college_name": "Lambton College", "fiscal_year": "2018-2019", "student_origin": "International", "headcount_ft_fall": 2979}, {"college_name": "Lambton College", "fiscal_year": "2019-2020", "student_origin": "Domestic", "headcount_ft_fall": 2385}, {"college_name": "Lambton College", "fiscal_year": "2019-2020", "student_origin": "International", "headcount_ft_fall": 2688}, {"college_name": "Lambton College", "fiscal_year": "2020-2021", "student_origin": "Domestic", "headcount_ft_fall": 2154}, {"college_name": "Lambton College", "fiscal_year": "2020-2021", "student_origin": "International", "headcount_ft_fall": 6167}, {"college_name": "Lambton College", "fiscal_year": "2021-2022", "student_origin": "Domestic", "headcount_ft_fall": 1911}, {"college_name": "Lambton College", "fiscal_year": "2021-2022", "student_origin": "International", "headcount_ft_fall": 8773}, {"college_name": "Lambton College", "fiscal_year": "2022-2023", "student_origin": "Domestic", "headcount_ft_fall": 1894}, {"college_name": "Lambton College", "fiscal_year": "2022-2023", "student_origin": "International", "headcount_ft_fall": 11936}, {"college_name": "Lambton College", "fiscal_year": "2023-2024", "student_origin": "Domestic", "headcount_ft_fall": 2082}, {"college_name": "Lambton College", "fiscal_year": "2023-2024", "student_origin": "International", "headcount_ft_fall": 12075}, {"college_name": "Lambton College", "fiscal_year": "2024-2025", "student_origin": "Domestic", "headcount_ft_fall": 2293}, {"college_name": "Lambton College", "fiscal_year": "2024-2025", "student_origin": "International", "headcount_ft_fall": 10032}, {"college_name": "Loyalist College", "fiscal_year": "2012-2013", "student_origin": "Domestic", "headcount_ft_fall": 2723}, {"college_name": "Loyalist College", "fiscal_year": "2012-2013", "student_origin": "International", "headcount_ft_fall": 73}, {"college_name": "Loyalist College", "fiscal_year": "2013-2014", "student_origin": "Domestic", "headcount_ft_fall": 2686}, {"college_name": "Loyalist College", "fiscal_year": "2013-2014", "student_origin": "International", "headcount_ft_fall": 34}, {"college_name": "Loyalist College", "fiscal_year": "2014-2015", "student_origin": "Domestic", "headcount_ft_fall": 2735}, {"college_name": "Loyalist College", "fiscal_year": "2014-2015", "student_origin": "International", "headcount_ft_fall": 56}, {"college_name": "Loyalist College", "fiscal_year": "2015-2016", "student_origin": "Domestic", "headcount_ft_fall": 2711}, {"college_name": "Loyalist College", "fiscal_year": "2015-2016", "student_origin": "International", "headcount_ft_fall": 70}, {"college_name": "Loyalist College", "fiscal_year": "2016-2017", "student_origin": "Domestic", "headcount_ft_fall": 2556}, {"college_name": "Loyalist College", "fiscal_year": "2016-2017", "student_origin": "International", "headcount_ft_fall": 123}, {"college_name": "Loyalist College", "fiscal_year": "2017-2018", "student_origin": "Domestic", "headcount_ft_fall": 2518}, {"college_name": "Loyalist College", "fiscal_year": "2017-2018", "student_origin": "International", "headcount_ft_fall": 297}, {"college_name": "Loyalist College", "fiscal_year": "2018-2019", "student_origin": "Domestic", "headcount_ft_fall": 2411}, {"college_name": "Loyalist College", "fiscal_year": "2018-2019", "student_origin": "International", "headcount_ft_fall": 776}, {"college_name": "Loyalist College", "fiscal_year": "2019-2020", "student_origin": "Domestic", "headcount_ft_fall": 2089}, {"college_name": "Loyalist College", "fiscal_year": "2019-2020", "student_origin": "International", "headcount_ft_fall": 1190}, {"college_name": "Loyalist College", "fiscal_year": "2020-2021", "student_origin": "Domestic", "headcount_ft_fall": 1864}, {"college_name": "Loyalist College", "fiscal_year": "2020-2021", "student_origin": "International", "headcount_ft_fall": 1419}, {"college_name": "Loyalist College", "fiscal_year": "2021-2022", "student_origin": "Domestic", "headcount_ft_fall": 1713}, {"college_name": "Loyalist College", "fiscal_year": "2021-2022", "student_origin": "International", "headcount_ft_fall": 3761}, {"college_name": "Loyalist College", "fiscal_year": "2022-2023", "student_origin": "Domestic", "headcount_ft_fall": 1722}, {"college_name": "Loyalist College", "fiscal_year": "2022-2023", "student_origin": "International", "headcount_ft_fall": 5129}, {"college_name": "Loyalist College", "fiscal_year": "2023-2024", "student_origin": "Domestic", "headcount_ft_fall": 1969}, {"college_name": "Loyalist College", "fiscal_year": "2023-2024", "student_origin": "International", "headcount_ft_fall": 4943}, {"college_name": "Loyalist College", "fiscal_year": "2024-2025", "student_origin": "Domestic", "headcount_ft_fall": 2410}, {"college_name": "Loyalist College", "fiscal_year": "2024-2025", "student_origin": "International", "headcount_ft_fall": 4604}, {"college_name": "Mohawk College", "fiscal_year": "2012-2013", "student_origin": "Domestic", "headcount_ft_fall": 11233}, {"college_name": "Mohawk College", "fiscal_year": "2012-2013", "student_origin": "International", "headcount_ft_fall": 932}, {"college_name": "Mohawk College", "fiscal_year": "2013-2014", "student_origin": "Domestic", "headcount_ft_fall": 11768}, {"college_name": "Mohawk College", "fiscal_year": "2013-2014", "student_origin": "International", "headcount_ft_fall": 977}, {"college_name": "Mohawk College", "fiscal_year": "2014-2015", "student_origin": "Domestic", "headcount_ft_fall": 12016}, {"college_name": "Mohawk College", "fiscal_year": "2014-2015", "student_origin": "International", "headcount_ft_fall": 1093}, {"college_name": "Mohawk College", "fiscal_year": "2015-2016", "student_origin": "Domestic", "headcount_ft_fall": 11926}, {"college_name": "Mohawk College", "fiscal_year": "2015-2016", "student_origin": "International", "headcount_ft_fall": 1442}, {"college_name": "Mohawk College", "fiscal_year": "2016-2017", "student_origin": "Domestic", "headcount_ft_fall": 11788}, {"college_name": "Mohawk College", "fiscal_year": "2016-2017", "student_origin": "International", "headcount_ft_fall": 1962}, {"college_name": "Mohawk College", "fiscal_year": "2017-2018", "student_origin": "Domestic", "headcount_ft_fall": 11899}, {"college_name": "Mohawk College", "fiscal_year": "2017-2018", "student_origin": "International", "headcount_ft_fall": 2636}, {"college_name": "Mohawk College", "fiscal_year": "2018-2019", "student_origin": "Domestic", "headcount_ft_fall": 11468}, {"college_name": "Mohawk College", "fiscal_year": "2018-2019", "student_origin": "International", "headcount_ft_fall": 2988}, {"college_name": "Mohawk College", "fiscal_year": "2019-2020", "student_origin": "Domestic", "headcount_ft_fall": 10792}, {"college_name": "Mohawk College", "fiscal_year": "2019-2020", "student_origin": "International", "headcount_ft_fall": 3357}, {"college_name": "Mohawk College", "fiscal_year": "2020-2021", "student_origin": "Domestic", "headcount_ft_fall": 9974}, {"college_name": "Mohawk College", "fiscal_year": "2020-2021", "student_origin": "International", "headcount_ft_fall": 2843}, {"college_name": "Mohawk College", "fiscal_year": "2021-2022", "student_origin": "Domestic", "headcount_ft_fall": 9587}, {"college_name": "Mohawk College", "fiscal_year": "2021-2022", "student_origin": "International", "headcount_ft_fall": 2288}, {"college_name": "Mohawk College", "fiscal_year": "2022-2023", "student_origin": "Domestic", "headcount_ft_fall": 8992}, {"college_name": "Mohawk College", "fiscal_year": "2022-2023", "student_origin": "International", "headcount_ft_fall": 4047}, {"college_name": "Mohawk College", "fiscal_year": "2023-2024", "student_origin": "Domestic", "headcount_ft_fall": 8739}, {"college_name": "Mohawk College", "fiscal_year": "2023-2024", "student_origin": "International", "headcount_ft_fall": 7310}, {"college_name": "Mohawk College", "fiscal_year": "2024-2025", "student_origin": "Domestic", "headcount_ft_fall": 9336}, {"college_name": "Mohawk College", "fiscal_year": "2024-2025", "student_origin": "International", "headcount_ft_fall": 6252}, {"college_name": "Niagara College", "fiscal_year": "2012-2013", "student_origin": "Domestic", "headcount_ft_fall": 7649}, {"college_name": "Niagara College", "fiscal_year": "2012-2013", "student_origin": "International", "headcount_ft_fall": 987}, {"college_name": "Niagara College", "fiscal_year": "2013-2014", "student_origin": "Domestic", "headcount_ft_fall": 7852}, {"college_name": "Niagara College", "fiscal_year": "2013-2014", "student_origin": "International", "headcount_ft_fall": 1201}, {"college_name": "Niagara College", "fiscal_year": "2014-2015", "student_origin": "Domestic", "headcount_ft_fall": 7505}, {"college_name": "Niagara College", "fiscal_year": "2014-2015", "student_origin": "International", "headcount_ft_fall": 1337}, {"college_name": "Niagara College", "fiscal_year": "2015-2016", "student_origin": "Domestic", "headcount_ft_fall": 7399}, {"college_name": "Niagara College", "fiscal_year": "2015-2016", "student_origin": "International", "headcount_ft_fall": 1755}, {"college_name": "Niagara College", "fiscal_year": "2016-2017", "student_origin": "Domestic", "headcount_ft_fall": 7090}, {"college_name": "Niagara College", "fiscal_year": "2016-2017", "student_origin": "International", "headcount_ft_fall": 1830}, {"college_name": "Niagara College", "fiscal_year": "2017-2018", "student_origin": "Domestic", "headcount_ft_fall": 7112}, {"college_name": "Niagara College", "fiscal_year": "2017-2018", "student_origin": "International", "headcount_ft_fall": 2694}, {"college_name": "Niagara College", "fiscal_year": "2018-2019", "student_origin": "Domestic", "headcount_ft_fall": 6714}, {"college_name": "Niagara College", "fiscal_year": "2018-2019", "student_origin": "International", "headcount_ft_fall": 3965}, {"college_name": "Niagara College", "fiscal_year": "2019-2020", "student_origin": "Domestic", "headcount_ft_fall": 6403}, {"college_name": "Niagara College", "fiscal_year": "2019-2020", "student_origin": "International", "headcount_ft_fall": 3715}, {"college_name": "Niagara College", "fiscal_year": "2020-2021", "student_origin": "Domestic", "headcount_ft_fall": 5958}, {"college_name": "Niagara College", "fiscal_year": "2020-2021", "student_origin": "International", "headcount_ft_fall": 2482}, {"college_name": "Niagara College", "fiscal_year": "2021-2022", "student_origin": "Domestic", "headcount_ft_fall": 5420}, {"college_name": "Niagara College", "fiscal_year": "2021-2022", "student_origin": "International", "headcount_ft_fall": 3689}, {"college_name": "Niagara College", "fiscal_year": "2022-2023", "student_origin": "Domestic", "headcount_ft_fall": 5174}, {"college_name": "Niagara College", "fiscal_year": "2022-2023", "student_origin": "International", "headcount_ft_fall": 9080}, {"college_name": "Niagara College", "fiscal_year": "2023-2024", "student_origin": "Domestic", "headcount_ft_fall": 5271}, {"college_name": "Niagara College", "fiscal_year": "2023-2024", "student_origin": "International", "headcount_ft_fall": 13880}, {"college_name": "Niagara College", "fiscal_year": "2024-2025", "student_origin": "Domestic", "headcount_ft_fall": 5766}, {"college_name": "Niagara College", "fiscal_year": "2024-2025", "student_origin": "International", "headcount_ft_fall": 9532}, {"college_name": "Northern College", "fiscal_year": "2012-2013", "student_origin": "Domestic", "headcount_ft_fall": 1300}, {"college_name": "Northern College", "fiscal_year": "2012-2013", "student_origin": "International", "headcount_ft_fall": null}, {"college_name": "Northern College", "fiscal_year": "2013-2014", "student_origin": "Domestic", "headcount_ft_fall": 1302}, {"college_name": "Northern College", "fiscal_year": "2013-2014", "student_origin": "International", "headcount_ft_fall": null}, {"college_name": "Northern College", "fiscal_year": "2014-2015", "student_origin": "Domestic", "headcount_ft_fall": 1230}, {"college_name": "Northern College", "fiscal_year": "2014-2015", "student_origin": "International", "headcount_ft_fall": 13}, {"college_name": "Northern College", "fiscal_year": "2015-2016", "student_origin": "Domestic", "headcount_ft_fall": 1203}, {"college_name": "Northern College", "fiscal_year": "2015-2016", "student_origin": "International", "headcount_ft_fall": 24}, {"college_name": "Northern College", "fiscal_year": "2016-2017", "student_origin": "Domestic", "headcount_ft_fall": 1077}, {"college_name": "Northern College", "fiscal_year": "2016-2017", "student_origin": "International", "headcount_ft_fall": 34}, {"college_name": "Northern College", "fiscal_year": "2017-2018", "student_origin": "Domestic", "headcount_ft_fall": 1088}, {"college_name": "Northern College", "fiscal_year": "2017-2018", "student_origin": "International", "headcount_ft_fall": 67}, {"college_name": "Northern College", "fiscal_year": "2018-2019", "student_origin": "Domestic", "headcount_ft_fall": 927}, {"college_name": "Northern College", "fiscal_year": "2018-2019", "student_origin": "International", "headcount_ft_fall": 479}, {"college_name": "Northern College", "fiscal_year": "2019-2020", "student_origin": "Domestic", "headcount_ft_fall": 884}, {"college_name": "Northern College", "fiscal_year": "2019-2020", "student_origin": "International", "headcount_ft_fall": 650}, {"college_name": "Northern College", "fiscal_year": "2020-2021", "student_origin": "Domestic", "headcount_ft_fall": 885}, {"college_name": "Northern College", "fiscal_year": "2020-2021", "student_origin": "International", "headcount_ft_fall": 4565}, {"college_name": "Northern College", "fiscal_year": "2021-2022", "student_origin": "Domestic", "headcount_ft_fall": 857}, {"college_name": "Northern College", "fiscal_year": "2021-2022", "student_origin": "International", "headcount_ft_fall": 3377}, {"college_name": "Northern College", "fiscal_year": "2022-2023", "student_origin": "Domestic", "headcount_ft_fall": 807}, {"college_name": "Northern College", "fiscal_year": "2022-2023", "student_origin": "International", "headcount_ft_fall": 4258}, {"college_name": "Northern College", "fiscal_year": "2023-2024", "student_origin": "Domestic", "headcount_ft_fall": 856}, {"college_name": "Northern College", "fiscal_year": "2023-2024", "student_origin": "International", "headcount_ft_fall": 6058}, {"college_name": "Northern College", "fiscal_year": "2024-2025", "student_origin": "Domestic", "headcount_ft_fall": 944}, {"college_name": "Northern College", "fiscal_year": "2024-2025", "student_origin": "International", "headcount_ft_fall": 4339}, {"college_name": "Sault College", "fiscal_year": "2012-2013", "student_origin": "Domestic", "headcount_ft_fall": 2343}, {"college_name": "Sault College", "fiscal_year": "2012-2013", "student_origin": "International", "headcount_ft_fall": null}, {"college_name": "Sault College", "fiscal_year": "2013-2014", "student_origin": "Domestic", "headcount_ft_fall": 2449}, {"college_name": "Sault College", "fiscal_year": "2013-2014", "student_origin": "International", "headcount_ft_fall": 13}, {"college_name": "Sault College", "fiscal_year": "2014-2015", "student_origin": "Domestic", "headcount_ft_fall": 2300}, {"college_name": "Sault College", "fiscal_year": "2014-2015", "student_origin": "International", "headcount_ft_fall": 51}, {"college_name": "Sault College", "fiscal_year": "2015-2016", "student_origin": "Domestic", "headcount_ft_fall": 2253}, {"college_name": "Sault College", "fiscal_year": "2015-2016", "student_origin": "International", "headcount_ft_fall": 63}, {"college_name": "Sault College", "fiscal_year": "2016-2017", "student_origin": "Domestic", "headcount_ft_fall": 2091}, {"college_name": "Sault College", "fiscal_year": "2016-2017", "student_origin": "International", "headcount_ft_fall": 101}, {"college_name": "Sault College", "fiscal_year": "2017-2018", "student_origin": "Domestic", "headcount_ft_fall": 2063}, {"college_name": "Sault College", "fiscal_year": "2017-2018", "student_origin": "International", "headcount_ft_fall": 139}, {"college_name": "Sault College", "fiscal_year": "2018-2019", "student_origin": "Domestic", "headcount_ft_fall": 2009}, {"college_name": "Sault College", "fiscal_year": "2018-2019", "student_origin": "International", "headcount_ft_fall": 316}, {"college_name": "Sault College", "fiscal_year": "2019-2020", "student_origin": "Domestic", "headcount_ft_fall": 1794}, {"college_name": "Sault College", "fiscal_year": "2019-2020", "student_origin": "International", "headcount_ft_fall": 930}, {"college_name": "Sault College", "fiscal_year": "2020-2021", "student_origin": "Domestic", "headcount_ft_fall": 1430}, {"college_name": "Sault College", "fiscal_year": "2020-2021", "student_origin": "International", "headcount_ft_fall": 1124}, {"college_name": "Sault College", "fiscal_year": "2021-2022", "student_origin": "Domestic", "headcount_ft_fall": 1350}, {"college_name": "Sault College", "fiscal_year": "2021-2022", "student_origin": "International", "headcount_ft_fall": 2085}, {"college_name": "Sault College", "fiscal_year": "2022-2023", "student_origin": "Domestic", "headcount_ft_fall": 1298}, {"college_name": "Sault College", "fiscal_year": "2022-2023", "student_origin": "International", "headcount_ft_fall": 2698}, {"college_name": "Sault College", "fiscal_year": "2023-2024", "student_origin": "Domestic", "headcount_ft_fall": 1401}, {"college_name": "Sault College", "fiscal_year": "2023-2024", "student_origin": "International", "headcount_ft_fall": 3572}, {"college_name": "Sault College", "fiscal_year": "2024-2025", "student_origin": "Domestic", "headcount_ft_fall": 1442}, {"college_name": "Sault College", "fiscal_year": "2024-2025", "student_origin": "International", "headcount_ft_fall": 3261}, {"college_name": "Seneca College", "fiscal_year": "2012-2013", "student_origin": "Domestic", "headcount_ft_fall": 17274}, {"college_name": "Seneca College", "fiscal_year": "2012-2013", "student_origin": "International", "headcount_ft_fall": 2563}, {"college_name": "Seneca College", "fiscal_year": "2013-2014", "student_origin": "Domestic", "headcount_ft_fall": 17824}, {"college_name": "Seneca College", "fiscal_year": "2013-2014", "student_origin": "International", "headcount_ft_fall": 2961}, {"college_name": "Seneca College", "fiscal_year": "2014-2015", "student_origin": "Domestic", "headcount_ft_fall": 17239}, {"college_name": "Seneca College", "fiscal_year": "2014-2015", "student_origin": "International", "headcount_ft_fall": 3816}, {"college_name": "Seneca College", "fiscal_year": "2015-2016", "student_origin": "Domestic", "headcount_ft_fall": 17274}, {"college_name": "Seneca College", "fiscal_year": "2015-2016", "student_origin": "International", "headcount_ft_fall": 4631}, {"college_name": "Seneca College", "fiscal_year": "2016-2017", "student_origin": "Domestic", "headcount_ft_fall": 16323}, {"college_name": "Seneca College", "fiscal_year": "2016-2017", "student_origin": "International", "headcount_ft_fall": 4884}, {"college_name": "Seneca College", "fiscal_year": "2017-2018", "student_origin": "Domestic", "headcount_ft_fall": 16696}, {"college_name": "Seneca College", "fiscal_year": "2017-2018", "student_origin": "International", "headcount_ft_fall": 5751}, {"college_name": "Seneca College", "fiscal_year": "2018-2019", "student_origin": "Domestic", "headcount_ft_fall": 16414}, {"college_name": "Seneca College", "fiscal_year": "2018-2019", "student_origin": "International", "headcount_ft_fall": 6886}, {"college_name": "Seneca College", "fiscal_year": "2019-2020", "student_origin": "Domestic", "headcount_ft_fall": 15892}, {"college_name": "Seneca College", "fiscal_year": "2019-2020", "student_origin": "International", "headcount_ft_fall": 8459}, {"college_name": "Seneca College", "fiscal_year": "2020-2021", "student_origin": "Domestic", "headcount_ft_fall": 16578}, {"college_name": "Seneca College", "fiscal_year": "2020-2021", "student_origin": "International", "headcount_ft_fall": 9586}, {"college_name": "Seneca College", "fiscal_year": "2021-2022", "student_origin": "Domestic", "headcount_ft_fall": 15746}, {"college_name": "Seneca College", "fiscal_year": "2021-2022", "student_origin": "International", "headcount_ft_fall": 12682}, {"college_name": "Seneca College", "fiscal_year": "2022-2023", "student_origin": "Domestic", "headcount_ft_fall": 13654}, {"college_name": "Seneca College", "fiscal_year": "2022-2023", "student_origin": "International", "headcount_ft_fall": 13666}, {"college_name": "Seneca College", "fiscal_year": "2023-2024", "student_origin": "Domestic", "headcount_ft_fall": 14113}, {"college_name": "Seneca College", "fiscal_year": "2023-2024", "student_origin": "International", "headcount_ft_fall": 14689}, {"college_name": "Seneca College", "fiscal_year": "2024-2025", "student_origin": "Domestic", "headcount_ft_fall": 15022}, {"college_name": "Seneca College", "fiscal_year": "2024-2025", "student_origin": "International", "headcount_ft_fall": 12301}, {"college_name": "Sheridan College", "fiscal_year": "2012-2013", "student_origin": "Domestic", "headcount_ft_fall": 14832}, {"college_name": "Sheridan College", "fiscal_year": "2012-2013", "student_origin": "International", "headcount_ft_fall": 2274}, {"college_name": "Sheridan College", "fiscal_year": "2013-2014", "student_origin": "Domestic", "headcount_ft_fall": 14913}, {"college_name": "Sheridan College", "fiscal_year": "2013-2014", "student_origin": "International", "headcount_ft_fall": 2566}, {"college_name": "Sheridan College", "fiscal_year": "2014-2015", "student_origin": "Domestic", "headcount_ft_fall": 14581}, {"college_name": "Sheridan College", "fiscal_year": "2014-2015", "student_origin": "International", "headcount_ft_fall": 3205}, {"college_name": "Sheridan College", "fiscal_year": "2015-2016", "student_origin": "Domestic", "headcount_ft_fall": 14627}, {"college_name": "Sheridan College", "fiscal_year": "2015-2016", "student_origin": "International", "headcount_ft_fall": 4043}, {"college_name": "Sheridan College", "fiscal_year": "2016-2017", "student_origin": "Domestic", "headcount_ft_fall": 14345}, {"college_name": "Sheridan College", "fiscal_year": "2016-2017", "student_origin": "International", "headcount_ft_fall": 4711}, {"college_name": "Sheridan College", "fiscal_year": "2017-2018", "student_origin": "Domestic", "headcount_ft_fall": 14344}, {"college_name": "Sheridan College", "fiscal_year": "2017-2018", "student_origin": "International", "headcount_ft_fall": 5550}, {"college_name": "Sheridan College", "fiscal_year": "2018-2019", "student_origin": "Domestic", "headcount_ft_fall": 14250}, {"college_name": "Sheridan College", "fiscal_year": "2018-2019", "student_origin": "International", "headcount_ft_fall": 6105}, {"college_name": "Sheridan College", "fiscal_year": "2019-2020", "student_origin": "Domestic", "headcount_ft_fall": 14170}, {"college_name": "Sheridan College", "fiscal_year": "2019-2020", "student_origin": "International", "headcount_ft_fall": 6661}, {"college_name": "Sheridan College", "fiscal_year": "2020-2021", "student_origin": "Domestic", "headcount_ft_fall": 13827}, {"college_name": "Sheridan College", "fiscal_year": "2020-2021", "student_origin": "International", "headcount_ft_fall": 5591}, {"college_name": "Sheridan College", "fiscal_year": "2021-2022", "student_origin": "Domestic", "headcount_ft_fall": 12817}, {"college_name": "Sheridan College", "fiscal_year": "2021-2022", "student_origin": "International", "headcount_ft_fall": 4588}, {"college_name": "Sheridan College", "fiscal_year": "2022-2023", "student_origin": "Domestic", "headcount_ft_fall": 11979}, {"college_name": "Sheridan College", "fiscal_year": "2022-2023", "student_origin": "International", "headcount_ft_fall": 6246}, {"college_name": "Sheridan College", "fiscal_year": "2023-2024", "student_origin": "Domestic", "headcount_ft_fall": 12649}, {"college_name": "Sheridan College", "fiscal_year": "2023-2024", "student_origin": "International", "headcount_ft_fall": 10946}, {"college_name": "Sheridan College", "fiscal_year": "2024-2025", "student_origin": "Domestic", "headcount_ft_fall": 13053}, {"college_name": "Sheridan College", "fiscal_year": "2024-2025", "student_origin": "International", "headcount_ft_fall": 11622}, {"college_name": "Sir Sandford Fleming College", "fiscal_year": "2012-2013", "student_origin": "Domestic", "headcount_ft_fall": 5576}, {"college_name": "Sir Sandford Fleming College", "fiscal_year": "2012-2013", "student_origin": "International", "headcount_ft_fall": 211}, {"college_name": "Sir Sandford Fleming College", "fiscal_year": "2013-2014", "student_origin": "Domestic", "headcount_ft_fall": 5589}, {"college_name": "Sir Sandford Fleming College", "fiscal_year": "2013-2014", "student_origin": "International", "headcount_ft_fall": 252}, {"college_name": "Sir Sandford Fleming College", "fiscal_year": "2014-2015", "student_origin": "Domestic", "headcount_ft_fall": 5428}, {"college_name": "Sir Sandford Fleming College", "fiscal_year": "2014-2015", "student_origin": "International", "headcount_ft_fall": 394}, {"college_name": "Sir Sandford Fleming College", "fiscal_year": "2015-2016", "student_origin": "Domestic", "headcount_ft_fall": 5305}, {"college_name": "Sir Sandford Fleming College", "fiscal_year": "2015-2016", "student_origin": "International", "headcount_ft_fall": 436}, {"college_name": "Sir Sandford Fleming College", "fiscal_year": "2016-2017", "student_origin": "Domestic", "headcount_ft_fall": 5166}, {"college_name": "Sir Sandford Fleming College", "fiscal_year": "2016-2017", "student_origin": "International", "headcount_ft_fall": 507}, {"college_name": "Sir Sandford Fleming College", "fiscal_year": "2017-2018", "student_origin": "Domestic", "headcount_ft_fall": 5152}, {"college_name": "Sir Sandford Fleming College", "fiscal_year": "2017-2018", "student_origin": "International", "headcount_ft_fall": 1024}, {"college_name": "Sir Sandford Fleming College", "fiscal_year": "2018-2019", "student_origin": "Domestic", "headcount_ft_fall": 4843}, {"college_name": "Sir Sandford Fleming College", "fiscal_year": "2018-2019", "student_origin": "International", "headcount_ft_fall": 1836}, {"college_name": "Sir Sandford Fleming College", "fiscal_year": "2019-2020", "student_origin": "Domestic", "headcount_ft_fall": 4402}, {"college_name": "Sir Sandford Fleming College", "fiscal_year": "2019-2020", "student_origin": "International", "headcount_ft_fall": 1916}, {"college_name": "Sir Sandford Fleming College", "fiscal_year": "2020-2021", "student_origin": "Domestic", "headcount_ft_fall": 3665}, {"college_name": "Sir Sandford Fleming College", "fiscal_year": "2020-2021", "student_origin": "International", "headcount_ft_fall": 1260}, {"college_name": "Sir Sandford Fleming College", "fiscal_year": "2021-2022", "student_origin": "Domestic", "headcount_ft_fall": 3609}, {"college_name": "Sir Sandford Fleming College", "fiscal_year": "2021-2022", "student_origin": "International", "headcount_ft_fall": 1106}, {"college_name": "Sir Sandford Fleming College", "fiscal_year": "2022-2023", "student_origin": "Domestic", "headcount_ft_fall": 3188}, {"college_name": "Sir Sandford Fleming College", "fiscal_year": "2022-2023", "student_origin": "International", "headcount_ft_fall": 2196}, {"college_name": "Sir Sandford Fleming College", "fiscal_year": "2023-2024", "student_origin": "Domestic", "headcount_ft_fall": 3220}, {"college_name": "Sir Sandford Fleming College", "fiscal_year": "2023-2024", "student_origin": "International", "headcount_ft_fall": 7972}, {"college_name": "Sir Sandford Fleming College", "fiscal_year": "2024-2025", "student_origin": "Domestic", "headcount_ft_fall": 3003}, {"college_name": "Sir Sandford Fleming College", "fiscal_year": "2024-2025", "student_origin": "International", "headcount_ft_fall": 7733}, {"college_name": "St. Clair College", "fiscal_year": "2012-2013", "student_origin": "Domestic", "headcount_ft_fall": 7829}, {"college_name": "St. Clair College", "fiscal_year": "2012-2013", "student_origin": "International", "headcount_ft_fall": 229}, {"college_name": "St. Clair College", "fiscal_year": "2013-2014", "student_origin": "Domestic", "headcount_ft_fall": 7977}, {"college_name": "St. Clair College", "fiscal_year": "2013-2014", "student_origin": "International", "headcount_ft_fall": 254}, {"college_name": "St. Clair College", "fiscal_year": "2014-2015", "student_origin": "Domestic", "headcount_ft_fall": 7951}, {"college_name": "St. Clair College", "fiscal_year": "2014-2015", "student_origin": "International", "headcount_ft_fall": 548}, {"college_name": "St. Clair College", "fiscal_year": "2015-2016", "student_origin": "Domestic", "headcount_ft_fall": 7912}, {"college_name": "St. Clair College", "fiscal_year": "2015-2016", "student_origin": "International", "headcount_ft_fall": 684}, {"college_name": "St. Clair College", "fiscal_year": "2016-2017", "student_origin": "Domestic", "headcount_ft_fall": 7720}, {"college_name": "St. Clair College", "fiscal_year": "2016-2017", "student_origin": "International", "headcount_ft_fall": 1479}, {"college_name": "St. Clair College", "fiscal_year": "2017-2018", "student_origin": "Domestic", "headcount_ft_fall": 7761}, {"college_name": "St. Clair College", "fiscal_year": "2017-2018", "student_origin": "International", "headcount_ft_fall": 2441}, {"college_name": "St. Clair College", "fiscal_year": "2018-2019", "student_origin": "Domestic", "headcount_ft_fall": 7331}, {"college_name": "St. Clair College", "fiscal_year": "2018-2019", "student_origin": "International", "headcount_ft_fall": 5110}, {"college_name": "St. Clair College", "fiscal_year": "2019-2020", "student_origin": "Domestic", "headcount_ft_fall": 7241}, {"college_name": "St. Clair College", "fiscal_year": "2019-2020", "student_origin": "International", "headcount_ft_fall": 3920}, {"college_name": "St. Clair College", "fiscal_year": "2020-2021", "student_origin": "Domestic", "headcount_ft_fall": 6971}, {"college_name": "St. Clair College", "fiscal_year": "2020-2021", "student_origin": "International", "headcount_ft_fall": 6392}, {"college_name": "St. Clair College", "fiscal_year": "2021-2022", "student_origin": "Domestic", "headcount_ft_fall": 6531}, {"college_name": "St. Clair College", "fiscal_year": "2021-2022", "student_origin": "International", "headcount_ft_fall": 6618}, {"college_name": "St. Clair College", "fiscal_year": "2022-2023", "student_origin": "Domestic", "headcount_ft_fall": 6666}, {"college_name": "St. Clair College", "fiscal_year": "2022-2023", "student_origin": "International", "headcount_ft_fall": 6815}, {"college_name": "St. Clair College", "fiscal_year": "2023-2024", "student_origin": "Domestic", "headcount_ft_fall": 6778}, {"college_name": "St. Clair College", "fiscal_year": "2023-2024", "student_origin": "International", "headcount_ft_fall": 9110}, {"college_name": "St. Clair College", "fiscal_year": "2024-2025", "student_origin": "Domestic", "headcount_ft_fall": 7356}, {"college_name": "St. Clair College", "fiscal_year": "2024-2025", "student_origin": "International", "headcount_ft_fall": 8204}, {"college_name": "St. Lawrence College", "fiscal_year": "2012-2013", "student_origin": "Domestic", "headcount_ft_fall": 5844}, {"college_name": "St. Lawrence College", "fiscal_year": "2012-2013", "student_origin": "International", "headcount_ft_fall": 120}, {"college_name": "St. Lawrence College", "fiscal_year": "2013-2014", "student_origin": "Domestic", "headcount_ft_fall": 6274}, {"college_name": "St. Lawrence College", "fiscal_year": "2013-2014", "student_origin": "International", "headcount_ft_fall": 528}, {"college_name": "St. Lawrence College", "fiscal_year": "2014-2015", "student_origin": "Domestic", "headcount_ft_fall": 6017}, {"college_name": "St. Lawrence College", "fiscal_year": "2014-2015", "student_origin": "International", "headcount_ft_fall": 651}, {"college_name": "St. Lawrence College", "fiscal_year": "2015-2016", "student_origin": "Domestic", "headcount_ft_fall": 5857}, {"college_name": "St. Lawrence College", "fiscal_year": "2015-2016", "student_origin": "International", "headcount_ft_fall": 734}, {"college_name": "St. Lawrence College", "fiscal_year": "2016-2017", "student_origin": "Domestic", "headcount_ft_fall": 5735}, {"college_name": "St. Lawrence College", "fiscal_year": "2016-2017", "student_origin": "International", "headcount_ft_fall": 1273}, {"college_name": "St. Lawrence College", "fiscal_year": "2017-2018", "student_origin": "Domestic", "headcount_ft_fall": 5910}, {"college_name": "St. Lawrence College", "fiscal_year": "2017-2018", "student_origin": "International", "headcount_ft_fall": 2772}, {"college_name": "St. Lawrence College", "fiscal_year": "2018-2019", "student_origin": "Domestic", "headcount_ft_fall": 5733}, {"college_name": "St. Lawrence College", "fiscal_year": "2018-2019", "student_origin": "International", "headcount_ft_fall": 3062}, {"college_name": "St. Lawrence College", "fiscal_year": "2019-2020", "student_origin": "Domestic", "headcount_ft_fall": 5438}, {"college_name": "St. Lawrence College", "fiscal_year": "2019-2020", "student_origin": "International", "headcount_ft_fall": 3576}, {"college_name": "St. Lawrence College", "fiscal_year": "2020-2021", "student_origin": "Domestic", "headcount_ft_fall": 4872}, {"college_name": "St. Lawrence College", "fiscal_year": "2020-2021", "student_origin": "International", "headcount_ft_fall": 4356}, {"college_name": "St. Lawrence College", "fiscal_year": "2021-2022", "student_origin": "Domestic", "headcount_ft_fall": 4613}, {"college_name": "St. Lawrence College", "fiscal_year": "2021-2022", "student_origin": "International", "headcount_ft_fall": 4424}, {"college_name": "St. Lawrence College", "fiscal_year": "2022-2023", "student_origin": "Domestic", "headcount_ft_fall": 4287}, {"college_name": "St. Lawrence College", "fiscal_year": "2022-2023", "student_origin": "International", "headcount_ft_fall": 6957}, {"college_name": "St. Lawrence College", "fiscal_year": "2023-2024", "student_origin": "Domestic", "headcount_ft_fall": 4295}, {"college_name": "St. Lawrence College", "fiscal_year": "2023-2024", "student_origin": "International", "headcount_ft_fall": 7284}, {"college_name": "St. Lawrence College", "fiscal_year": "2024-2025", "student_origin": "Domestic", "headcount_ft_fall": 4576}, {"college_name": "St. Lawrence College", "fiscal_year": "2024-2025", "student_origin": "International", "headcount_ft_fall": 5426}], "q0": [{"row_count": 624, "colleges": 24, "first_year": "2012-2013", "last_year": "2024-2025"}], "q1": [{"fiscal_year": "2012-2013", "domestic": 14832.0, "international": 2274.0, "intl_share_pct": 13.3}, {"fiscal_year": "2013-2014", "domestic": 14913.0, "international": 2566.0, "intl_share_pct": 14.7}, {"fiscal_year": "2014-2015", "domestic": 14581.0, "international": 3205.0, "intl_share_pct": 18.0}, {"fiscal_year": "2015-2016", "domestic": 14627.0, "international": 4043.0, "intl_share_pct": 21.7}, {"fiscal_year": "2016-2017", "domestic": 14345.0, "international": 4711.0, "intl_share_pct": 24.7}, {"fiscal_year": "2017-2018", "domestic": 14344.0, "international": 5550.0, "intl_share_pct": 27.9}, {"fiscal_year": "2018-2019", "domestic": 14250.0, "international": 6105.0, "intl_share_pct": 30.0}, {"fiscal_year": "2019-2020", "domestic": 14170.0, "international": 6661.0, "intl_share_pct": 32.0}, {"fiscal_year": "2020-2021", "domestic": 13827.0, "international": 5591.0, "intl_share_pct": 28.8}, {"fiscal_year": "2021-2022", "domestic": 12817.0, "international": 4588.0, "intl_share_pct": 26.4}, {"fiscal_year": "2022-2023", "domestic": 11979.0, "international": 6246.0, "intl_share_pct": 34.3}, {"fiscal_year": "2023-2024", "domestic": 12649.0, "international": 10946.0, "intl_share_pct": 46.4}, {"fiscal_year": "2024-2025", "domestic": 13053.0, "international": 11622.0, "intl_share_pct": 47.1}], "q2": [{"college_name": "Coll\u00e8ge Bor\u00e9al", "intl_2023_24": 751.0, "intl_2024_25": 1019.0, "change": 268.0, "change_pct": 35.7}, {"college_name": "Durham College", "intl_2023_24": 3883.0, "intl_2024_25": 4177.0, "change": 294.0, "change_pct": 7.6}, {"college_name": "Sheridan College", "intl_2023_24": 10946.0, "intl_2024_25": 11622.0, "change": 676.0, "change_pct": 6.2}, {"college_name": "La Cit\u00e9 Coll\u00e9giale", "intl_2023_24": 2975.0, "intl_2024_25": 3106.0, "change": 131.0, "change_pct": 4.4}, {"college_name": "Humber College", "intl_2023_24": 9809.0, "intl_2024_25": 9988.0, "change": 179.0, "change_pct": 1.8}, {"college_name": "Algonquin College", "intl_2023_24": 6910.0, "intl_2024_25": 6787.0, "change": -123.0, "change_pct": -1.8}, {"college_name": "Canadore College", "intl_2023_24": 7008.0, "intl_2024_25": 6824.0, "change": -184.0, "change_pct": -2.6}, {"college_name": "Sir Sandford Fleming College", "intl_2023_24": 7972.0, "intl_2024_25": 7733.0, "change": -239.0, "change_pct": -3.0}, {"college_name": "Cambrian College", "intl_2023_24": 8456.0, "intl_2024_25": 8115.0, "change": -341.0, "change_pct": -4.0}, {"college_name": "George Brown College", "intl_2023_24": 9284.0, "intl_2024_25": 8789.0, "change": -495.0, "change_pct": -5.3}, {"college_name": "Fanshawe College", "intl_2023_24": 10884.0, "intl_2024_25": 10298.0, "change": -586.0, "change_pct": -5.4}, {"college_name": "Loyalist College", "intl_2023_24": 4943.0, "intl_2024_25": 4604.0, "change": -339.0, "change_pct": -6.9}, {"college_name": "Confederation College", "intl_2023_24": 1595.0, "intl_2024_25": 1462.0, "change": -133.0, "change_pct": -8.3}, {"college_name": "Sault College", "intl_2023_24": 3572.0, "intl_2024_25": 3261.0, "change": -311.0, "change_pct": -8.7}, {"college_name": "St. Clair College", "intl_2023_24": 9110.0, "intl_2024_25": 8204.0, "change": -906.0, "change_pct": -9.9}, {"college_name": "Mohawk College", "intl_2023_24": 7310.0, "intl_2024_25": 6252.0, "change": -1058.0, "change_pct": -14.5}, {"college_name": "Seneca College", "intl_2023_24": 14689.0, "intl_2024_25": 12301.0, "change": -2388.0, "change_pct": -16.3}, {"college_name": "Lambton College", "intl_2023_24": 12075.0, "intl_2024_25": 10032.0, "change": -2043.0, "change_pct": -16.9}, {"college_name": "Georgian College", "intl_2023_24": 10452.0, "intl_2024_25": 8186.0, "change": -2266.0, "change_pct": -21.7}, {"college_name": "St. Lawrence College", "intl_2023_24": 7284.0, "intl_2024_25": 5426.0, "change": -1858.0, "change_pct": -25.5}, {"college_name": "Conestoga College", "intl_2023_24": 32016.0, "intl_2024_25": 23298.0, "change": -8718.0, "change_pct": -27.2}, {"college_name": "Northern College", "intl_2023_24": 6058.0, "intl_2024_25": 4339.0, "change": -1719.0, "change_pct": -28.4}, {"college_name": "Centennial College", "intl_2023_24": 14769.0, "intl_2024_25": 10416.0, "change": -4353.0, "change_pct": -29.5}, {"college_name": "Niagara College", "intl_2023_24": 13880.0, "intl_2024_25": 9532.0, "change": -4348.0, "change_pct": -31.3}], "q3": [{"share_rank": 1, "college_name": "Northern College", "domestic": 944.0, "international": 4339.0, "intl_share_pct": 82.1}, {"share_rank": 2, "college_name": "Lambton College", "domestic": 2293.0, "international": 10032.0, "intl_share_pct": 81.4}, {"share_rank": 3, "college_name": "Canadore College", "domestic": 2294.0, "international": 6824.0, "intl_share_pct": 74.8}, {"share_rank": 4, "college_name": "Sir Sandford Fleming College", "domestic": 3003.0, "international": 7733.0, "intl_share_pct": 72.0}, {"share_rank": 5, "college_name": "Cambrian College", "domestic": 3202.0, "international": 8115.0, "intl_share_pct": 71.7}, {"share_rank": 6, "college_name": "Conestoga College", "domestic": 10023.0, "international": 23298.0, "intl_share_pct": 69.9}, {"share_rank": 7, "college_name": "Sault College", "domestic": 1442.0, "international": 3261.0, "intl_share_pct": 69.3}, {"share_rank": 8, "college_name": "Loyalist College", "domestic": 2410.0, "international": 4604.0, "intl_share_pct": 65.6}, {"share_rank": 9, "college_name": "Niagara College", "domestic": 5766.0, "international": 9532.0, "intl_share_pct": 62.3}, {"share_rank": 10, "college_name": "Georgian College", "domestic": 6711.0, "international": 8186.0, "intl_share_pct": 55.0}, {"share_rank": 11, "college_name": "St. Lawrence College", "domestic": 4576.0, "international": 5426.0, "intl_share_pct": 54.2}, {"share_rank": 12, "college_name": "St. Clair College", "domestic": 7356.0, "international": 8204.0, "intl_share_pct": 52.7}, {"share_rank": 13, "college_name": "Centennial College", "domestic": 10001.0, "international": 10416.0, "intl_share_pct": 51.0}, {"share_rank": 14, "college_name": "Sheridan College", "domestic": 13053.0, "international": 11622.0, "intl_share_pct": 47.1}, {"share_rank": 15, "college_name": "Coll\u00e8ge Bor\u00e9al", "domestic": 1161.0, "international": 1019.0, "intl_share_pct": 46.7}, {"share_rank": 16, "college_name": "La Cit\u00e9 Coll\u00e9giale", "domestic": 3569.0, "international": 3106.0, "intl_share_pct": 46.5}, {"share_rank": 17, "college_name": "Seneca College", "domestic": 15022.0, "international": 12301.0, "intl_share_pct": 45.0}, {"share_rank": 18, "college_name": "Fanshawe College", "domestic": 12881.0, "international": 10298.0, "intl_share_pct": 44.4}, {"share_rank": 19, "college_name": "George Brown College", "domestic": 12933.0, "international": 8789.0, "intl_share_pct": 40.5}, {"share_rank": 20, "college_name": "Mohawk College", "domestic": 9336.0, "international": 6252.0, "intl_share_pct": 40.1}, {"share_rank": 20, "college_name": "Confederation College", "domestic": 2186.0, "international": 1462.0, "intl_share_pct": 40.1}, {"share_rank": 22, "college_name": "Humber College", "domestic": 16590.0, "international": 9988.0, "intl_share_pct": 37.6}, {"share_rank": 23, "college_name": "Algonquin College", "domestic": 14605.0, "international": 6787.0, "intl_share_pct": 31.7}, {"share_rank": 24, "college_name": "Durham College", "domestic": 9193.0, "international": 4177.0, "intl_share_pct": 31.2}], "q4": [{"college_name": "Sheridan College", "intl_change": 676.0}, {"college_name": "Durham College", "intl_change": 294.0}, {"college_name": "Coll\u00e8ge Bor\u00e9al", "intl_change": 268.0}, {"college_name": "Humber College", "intl_change": 179.0}, {"college_name": "La Cit\u00e9 Coll\u00e9giale", "intl_change": 131.0}], "sql": {"0": {"title": "rows and colleges loaded", "sql": "SELECT COUNT(*) AS row_count,\n       COUNT(DISTINCT college_name) AS colleges,\n       MIN(fiscal_year) AS first_year,\n       MAX(fiscal_year) AS last_year\nFROM info50954_glue.bonus;"}, "1": {"title": "Sheridan's full-time fall headcount by origin, and international share, 2012-13 to 2024-25", "sql": "SELECT fiscal_year,\n       SUM(CASE WHEN student_origin = 'Domestic' THEN headcount_ft_fall ELSE 0 END) AS domestic,\n       SUM(CASE WHEN student_origin = 'International' THEN headcount_ft_fall ELSE 0 END) AS international,\n       ROUND(100.0 * SUM(CASE WHEN student_origin = 'International' THEN headcount_ft_fall ELSE 0 END)\n             / SUM(headcount_ft_fall), 1) AS intl_share_pct\nFROM info50954_glue.bonus\nWHERE college_name = 'Sheridan College'\nGROUP BY fiscal_year\nORDER BY fiscal_year;"}, "2": {"title": "change in international headcount, 2023-24 to 2024-25, all 24 colleges", "sql": "SELECT college_name,\n       SUM(CASE WHEN fiscal_year = '2023-2024' THEN headcount_ft_fall ELSE 0 END) AS intl_2023_24,\n       SUM(CASE WHEN fiscal_year = '2024-2025' THEN headcount_ft_fall ELSE 0 END) AS intl_2024_25,\n       SUM(CASE WHEN fiscal_year = '2024-2025' THEN headcount_ft_fall ELSE 0 END)\n     - SUM(CASE WHEN fiscal_year = '2023-2024' THEN headcount_ft_fall ELSE 0 END) AS change,\n       ROUND(100.0 * (SUM(CASE WHEN fiscal_year = '2024-2025' THEN headcount_ft_fall ELSE 0 END)\n                    - SUM(CASE WHEN fiscal_year = '2023-2024' THEN headcount_ft_fall ELSE 0 END))\n             / SUM(CASE WHEN fiscal_year = '2023-2024' THEN headcount_ft_fall ELSE 0 END), 1) AS change_pct\nFROM info50954_glue.bonus\nWHERE student_origin = 'International'\n  AND fiscal_year IN ('2023-2024', '2024-2025')\nGROUP BY college_name\nORDER BY change_pct DESC;"}, "3": {"title": "international share of full-time fall headcount in 2024-25, ranked", "sql": "SELECT RANK() OVER (ORDER BY intl_share_pct DESC) AS share_rank,\n       college_name, domestic, international, intl_share_pct\nFROM (\n  SELECT college_name,\n         SUM(CASE WHEN student_origin = 'Domestic' THEN headcount_ft_fall ELSE 0 END) AS domestic,\n         SUM(CASE WHEN student_origin = 'International' THEN headcount_ft_fall ELSE 0 END) AS international,\n         ROUND(100.0 * SUM(CASE WHEN student_origin = 'International' THEN headcount_ft_fall ELSE 0 END)\n               / SUM(headcount_ft_fall), 1) AS intl_share_pct\n  FROM info50954_glue.bonus\n  WHERE fiscal_year = '2024-2025'\n  GROUP BY college_name\n) t\nORDER BY share_rank;"}, "4": {"title": "largest absolute gains in international headcount, 2023-24 to 2024-25", "sql": "SELECT college_name,\n       SUM(CASE WHEN fiscal_year = '2024-2025' THEN headcount_ft_fall ELSE 0 END)\n     - SUM(CASE WHEN fiscal_year = '2023-2024' THEN headcount_ft_fall ELSE 0 END) AS intl_change\nFROM info50954_glue.bonus\nWHERE student_origin = 'International'\n  AND fiscal_year IN ('2023-2024', '2024-2025')\nGROUP BY college_name\nORDER BY intl_change DESC\nLIMIT 5;"}}};
+const fmt=n=>n==null||isNaN(n)?'—':Math.round(n).toLocaleString('en-CA');
+const pct=(n,d=1)=>n==null||isNaN(n)?'—':(n>0?'+':'')+n.toFixed(d)+'%';
+const NS='http://www.w3.org/2000/svg';
+function mk(t,a,txt){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e}
+
+// Tooltip helper
+const tip=document.getElementById('tip');
+function bindTip(el,htmlStr){
+  el.style.cursor='pointer';
+  el.onmousemove=e=>{tip.innerHTML=htmlStr;tip.style.display='block';tip.style.left=Math.min(window.innerWidth-290,e.clientX+14)+'px';tip.style.top=Math.max(10,e.clientY-14)+'px'};
+  el.onmouseleave=()=>{tip.style.display='none'};
+}
+
+// Tab routing
+function setTab(id){
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===id));
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+id));
+  history.replaceState(null,'','#'+id);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
+function jumpSql(k){setTab('aws');showSql(String(k))}
+
+// Build per-college multi-year lookup from raw 624 rows
+const colleges=[...new Set(D.raw.map(r=>r.college_name))].sort();
+const years=[...new Set(D.raw.map(r=>r.fiscal_year))].sort();
+const byCol={};
+colleges.forEach(c=>{
+  byCol[c]=years.map(y=>{
+    const dRow=D.raw.find(r=>r.college_name===c&&r.fiscal_year===y&&r.student_origin==='Domestic');
+    const iRow=D.raw.find(r=>r.college_name===c&&r.fiscal_year===y&&r.student_origin==='International');
+    const dom=dRow&&dRow.headcount_ft_fall!=null?dRow.headcount_ft_fall:0;
+    const intl=iRow&&iRow.headcount_ft_fall!=null?iRow.headcount_ft_fall:0;
+    return {fiscal_year:y,domestic:dom,international:intl,total:dom+intl,share:dom+intl?100*intl/(dom+intl):0};
+  });
+});
+// Ontario sector average series
+const sectorAvg=years.map((y,yi)=>{
+  let dom=0,intl=0;
+  colleges.forEach(c=>{dom+=byCol[c][yi].domestic;intl+=byCol[c][yi].international});
+  return {fiscal_year:y,domestic:dom/colleges.length,international:intl/colleges.length,total:(dom+intl)/colleges.length,share:100*intl/(dom+intl)};
+});
+
+const q1=D.q1, shLast=q1[q1.length-1], shFirst=q1[0];
+const sh2=D.q2.find(r=>r.college_name==='Sheridan College'), sh3=D.q3.find(r=>r.college_name==='Sheridan College');
+const losers=D.q2.filter(r=>r.change<0).length;
+
+// 1. EXECUTIVE BRIEF KPIs
+document.getElementById('kpiStrip').innerHTML=[
+  ['Sheridan Intl Share (2024-25)',shLast.intl_share_pct.toFixed(1)+'%',`Up +${(shLast.intl_share_pct-shFirst.intl_share_pct).toFixed(1)} pp from 13.3% in 2012-13`],
+  ['International Headcount',fmt(shLast.international),`3rd largest in Ontario · ${fmt(shLast.domestic)} domestic`],
+  ['2024-25 Cap-Year Divergence',pct(sh2.change_pct),`+${fmt(sh2.change)} at Sheridan while ${losers} of 24 colleges fell`],
+  ['Provincial Share Rank','#'+sh3.share_rank+' of 24','Athena verified · 624 rows · 27.70 KB scanned']
+].map(k=>`<div class="kpi"><div class="kpi-l">${k[0]}</div><div class="kpi-v">${k[1]}</div><div class="kpi-s">${k[2]}</div></div>`).join('');
+
+// Brief interactive chart
+function renderBriefChart(mode){
+  const box=document.getElementById('briefChart'); box.innerHTML='';
+  const W=740,H=230,L=48,R=16,T=26,B=32,n=q1.length,step=(W-L-R)/n,bw=step*.58;
+  const s=mk('svg',{viewBox:`0 0 ${W} ${H}`,style:'width:100%;display:block'});
+  if(mode==='share'){
+    const mx=56, y=v=>T+(1-v/mx)*(H-T-B);
+    [0,15,30,45].forEach(v=>{
+      s.appendChild(mk('line',{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:'#282D25','stroke-dasharray':'3,4'}));
+      s.appendChild(mk('text',{x:L-8,y:y(v)+4,'text-anchor':'end','font-size':11,'font-family':'IBM Plex Mono,monospace',fill:'#8D9387'},v+'%'));
+    });
+    const capX=L+(n-1.5)*step;
+    s.appendChild(mk('line',{x1:capX,x2:capX,y1:T-6,y2:H-B,stroke:'#CEFA4D','stroke-dasharray':'4,3','stroke-width':1.2}));
+    s.appendChild(mk('text',{x:capX-5,y:T+4,'text-anchor':'end','font-size':10.5,'font-family':'IBM Plex Mono,monospace',fill:'#CEFA4D'},'Jan 2024 Cap →'));
+    const pts=[];
+    q1.forEach((r,i)=>{
+      const cx=L+i*step+step/2, by=y(r.intl_share_pct), bh=H-B-by;
+      const bar=mk('rect',{x:cx-bw/2,y:by,width:bw,height:bh,rx:5,fill:i>=n-2?'#CEFA4D':(i>=n-5?'#82A827':'#30352D')});
+      bindTip(bar,`<b>${r.fiscal_year} · Sheridan</b><br>Intl share: <b>${r.intl_share_pct.toFixed(1)}%</b><br>International: ${fmt(r.international)}<br>Domestic: ${fmt(r.domestic)}<br>Total FT: ${fmt(r.domestic+r.international)}`);
+      s.appendChild(bar); pts.push([cx,by-6]);
+      s.appendChild(mk('text',{x:cx,y:H-10,'text-anchor':'middle','font-size':11,'font-family':'IBM Plex Mono,monospace',fill:i===n-1?'#CEFA4D':'#8D9387'},r.fiscal_year.slice(2,4)+'-'+r.fiscal_year.slice(-2)));
+    });
+    s.appendChild(mk('path',{d:pts.map((p,i)=>(i?'L':'M')+p[0]+','+p[1]).join(' '),fill:'none',stroke:'#CEFA4D','stroke-width':2.2,'stroke-linecap':'round'}));
+    pts.forEach((p,i)=>s.appendChild(mk('circle',{cx:p[0],cy:p[1],r:i===0||i===n-1?4.2:2.6,fill:'#111311',stroke:'#CEFA4D','stroke-width':1.8})));
+  }else{
+    const mx=27000, y=v=>T+(1-v/mx)*(H-T-B);
+    [0,10000,20000,25000].forEach(v=>{
+      s.appendChild(mk('line',{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:'#282D25','stroke-dasharray':'3,4'}));
+      s.appendChild(mk('text',{x:L-8,y:y(v)+4,'text-anchor':'end','font-size':11,'font-family':'IBM Plex Mono,monospace',fill:'#8D9387'},(v/1000)+'k'));
+    });
+    q1.forEach((r,i)=>{
+      const cx=L+i*step+step/2, tot=r.domestic+r.international, yd=y(r.domestic), yt=y(tot);
+      const rDom=mk('rect',{x:cx-bw/2,y:yd,width:bw,height:H-B-yd,rx:3,fill:'#50574B'});
+      const rInt=mk('rect',{x:cx-bw/2,y:yt,width:bw,height:yd-yt-1,rx:3,fill:'#CEFA4D'});
+      const htmlTip=`<b>${r.fiscal_year} · Sheridan</b><br>Total FT: <b>${fmt(tot)}</b><br>Domestic: ${fmt(r.domestic)} (${(100-r.intl_share_pct).toFixed(1)}%)<br>International: <b>${fmt(r.international)}</b> (${r.intl_share_pct.toFixed(1)}%)`;
+      bindTip(rDom,htmlTip); bindTip(rInt,htmlTip);
+      s.appendChild(rDom); s.appendChild(rInt);
+      s.appendChild(mk('text',{x:cx,y:H-10,'text-anchor':'middle','font-size':11,'font-family':'IBM Plex Mono,monospace',fill:i===n-1?'#CEFA4D':'#8D9387'},r.fiscal_year.slice(2,4)+'-'+r.fiscal_year.slice(-2)));
+    });
+    s.appendChild(mk('rect',{x:L,y:4,width:10,height:10,rx:2,fill:'#CEFA4D'}));
+    s.appendChild(mk('text',{x:L+15,y:13,'font-size':11,fill:'#E5EAE0'},'International'));
+    s.appendChild(mk('rect',{x:L+110,y:4,width:10,height:10,rx:2,fill:'#50574B'}));
+    s.appendChild(mk('text',{x:L+125,y:13,'font-size':11,fill:'#E5EAE0'},'Domestic'));
+  }
+  box.appendChild(s);
+}
+document.querySelectorAll('#briefChartMode button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#briefChartMode button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); renderBriefChart(b.dataset.m);
+});
+renderBriefChart('share');
+
+// 2. SECTOR QUADRANT SCATTER PLOT + HEAD-TO-HEAD COMPARATOR
+const q2m=Object.fromEntries(D.q2.map(r=>[r.college_name,r]));
+const q3m=Object.fromEntries(D.q3.map(r=>[r.college_name,r]));
+const quadData=colleges.map(c=>{
+  const s23=byCol[c][years.indexOf('2023-2024')], s24=byCol[c][years.indexOf('2024-2025')];
+  return {college:c, share23:s23.share, chgPct:q2m[c].change_pct, chgAbs:q2m[c].change, total24:s24.total, share24:q3m[c].intl_share_pct, rank:q3m[c].share_rank};
+});
+function renderQuad(){
+  const box=document.getElementById('quadChart'); box.innerHTML='';
+  const W=680,H=390,L=56,R=24,T=26,B=44;
+  const x=v=>L+(v-20)/(90-20)*(W-L-R), y=v=>T+(42-v)/(42-(-36))*(H-T-B);
+  const s=mk('svg',{viewBox:`0 0 ${W} ${H}`,style:'width:100%;display:block'});
+  // Quadrant shading (High exposure >= 50%, Cap hit < 0%)
+  s.appendChild(mk('rect',{x:x(50),y:y(0),width:x(90)-x(50),height:y(-36)-y(0),fill:'#FEF2F2'}));
+  s.appendChild(mk('rect',{x:x(20),y:y(42),width:x(50)-x(20),height:y(0)-y(42),fill:'#F4FCE3'}));
+  [20,35,50,65,80].forEach(v=>{
+    s.appendChild(mk('line',{x1:x(v),x2:x(v),y1:T,y2:H-B,stroke:v===50?'#949A8E':'#E7EAE1','stroke-dasharray':v===50?'4,4':''}));
+    s.appendChild(mk('text',{x:x(v),y:H-B+18,'text-anchor':'middle','font-size':11,'font-family':'IBM Plex Mono,monospace',fill:'#61675C'},v+'%'));
+  });
+  [-30,-15,0,15,30].forEach(v=>{
+    s.appendChild(mk('line',{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:v===0?'#111311':'#E7EAE1','stroke-width':v===0?1.3:1}));
+    s.appendChild(mk('text',{x:L-8,y:y(v)+4,'text-anchor':'end','font-size':11,'font-family':'IBM Plex Mono,monospace',fill:'#61675C'},(v>0?'+':'')+v+'%'));
+  });
+  s.appendChild(mk('text',{x:(L+W-R)/2,y:H-6,'text-anchor':'middle','font-size':12,'font-weight':700,fill:'#363B32'},'Pre-cap International Share (2023-24 %) →'));
+  s.appendChild(mk('text',{x:15,y:(T+H-B)/2,'text-anchor':'middle','font-size':12,'font-weight':700,fill:'#363B32',transform:`rotate(-90 15 ${(T+H-B)/2})`},'2024-25 Intl YoY Change (%) →'));
+  s.appendChild(mk('text',{x:x(88),y:y(-3),'text-anchor':'end','font-size':11,'font-weight':700,fill:'#B91C1C'},'HIGH EXPOSURE · CAP HIT'));
+  s.appendChild(mk('text',{x:x(22),y:y(37),'font-size':11,'font-weight':700,fill:'#166534'},'LOWER EXPOSURE · RESILIENT'));
+
+  const labeled=new Set(['Sheridan College','Conestoga College','Seneca College','Niagara College','Durham College','Collège Boréal','Humber College','Northern College']);
+  quadData.forEach(d=>{
+    const cx=x(d.share23), cy=y(d.chgPct), rad=Math.max(5.5,Math.min(18,Math.sqrt(d.total24)/13));
+    const isSh=d.college==='Sheridan College';
+    const c=mk('circle',{cx,cy,r:rad,fill:isSh?'#CEFA4D':(d.chgPct>=0?'#166534':'#363B32'),stroke:isSh?'#111311':'#FFFFFF','stroke-width':isSh?2.4:1.4,opacity:isSh?1:0.78});
+    bindTip(c,`<b>${d.college}</b> (Rank #${d.rank})<br>2023-24 Intl Share: <b>${d.share23.toFixed(1)}%</b><br>2024-25 Cap Shock: <b>${pct(d.chgPct)}</b> (${d.chgAbs>0?'+':''}${fmt(d.chgAbs)})<br>2024-25 Total FT: ${fmt(d.total24)}<br><i>Click to compare vs Sheridan</i>`);
+    c.onclick=()=>{if(!isSh){cmpB.value=d.college;renderCmp()}};
+    s.appendChild(c);
+    if(labeled.has(d.college)){
+      const short=d.college.replace(' College','').replace('Collège ','');
+      const dy=d.college==='Conestoga College'?-rad-5:(d.college==='Sheridan College'?-rad-6:rad+12);
+      s.appendChild(mk('text',{x:cx,y:cy+dy,'text-anchor':'middle','font-size':isSh?12:10.5,'font-weight':isSh?800:600,fill:'#111311'},short));
+    }
+  });
+  box.appendChild(s);
+}
+renderQuad();
+
+// Head-to-head comparator
+const cmpA=document.getElementById('cmpA'), cmpB=document.getElementById('cmpB');
+colleges.forEach(c=>{cmpA.add(new Option(c,c));cmpB.add(new Option(c,c))});
+cmpB.add(new Option('Ontario Sector Average','__SECTOR__'));
+cmpA.value='Sheridan College'; cmpB.value='Seneca College';
+function cagr(a,b,yrs){return a>0&&b>0?100*(Math.pow(b/a,1/yrs)-1):0}
+function renderCmp(){
+  const aName=cmpA.value, bName=cmpB.value;
+  const sA=byCol[aName], sB=bName==='__SECTOR__'?sectorAvg:byCol[bName];
+  const box=document.getElementById('cmpChart'); box.innerHTML='';
+  const W=460,H=220,L=42,R=14,T=20,B=28,n=years.length;
+  const x=i=>L+i*(W-L-R)/(n-1), mx=Math.max(60,...sA.map(d=>d.share),...sB.map(d=>d.share))+5, y=v=>T+(1-v/mx)*(H-T-B);
+  const s=mk('svg',{viewBox:`0 0 ${W} ${H}`,style:'width:100%;display:block'});
+  [0,25,50,75].filter(v=>v<=mx).forEach(v=>{
+    s.appendChild(mk('line',{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:'#ECEEE7'}));
+    s.appendChild(mk('text',{x:L-6,y:y(v)+4,'text-anchor':'end','font-size':11,'font-family':'IBM Plex Mono,monospace',fill:'#61675C'},v+'%'));
+  });
+  years.forEach((yr,i)=>{if(i%3===0||i===n-1)s.appendChild(mk('text',{x:x(i),y:H-8,'text-anchor':'middle','font-size':11,'font-family':'IBM Plex Mono,monospace',fill:'#61675C'},"'"+yr.slice(2,4)))});
+  s.appendChild(mk('path',{d:sB.map((d,i)=>(i?'L':'M')+x(i)+','+y(d.share)).join(' '),fill:'none',stroke:'#949B8E','stroke-width':2.4,'stroke-dasharray':'5,4'}));
+  s.appendChild(mk('path',{d:sA.map((d,i)=>(i?'L':'M')+x(i)+','+y(d.share)).join(' '),fill:'none',stroke:'#111311','stroke-width':3}));
+  sA.forEach((d,i)=>{
+    const pt=mk('circle',{cx:x(i),cy:y(d.share),r:3.8,fill:'#CEFA4D',stroke:'#111311','stroke-width':1.6});
+    bindTip(pt,`<b>${d.fiscal_year}</b><br>${aName}: <b>${d.share.toFixed(1)}%</b> (${fmt(d.international)} intl)<br>${bName==='__SECTOR__'?'Ontario Avg':bName}: <b>${sB[i].share.toFixed(1)}%</b>`);
+    s.appendChild(pt);
+  });
+  box.appendChild(s);
+
+  const a0=sA[0], aN=sA[n-1], aP=sA[n-2], b0=sB[0], bN=sB[n-1], bP=sB[n-2];
+  const rows=[
+    ['2024-25 Intl Share',aN.share.toFixed(1)+'%',bN.share.toFixed(1)+'%'],
+    ['12-Yr Intl CAGR',pct(cagr(a0.international,aN.international,12)),pct(cagr(b0.international,bN.international,12))],
+    ['12-Yr Domestic CAGR',pct(cagr(a0.domestic,aN.domestic,12)),pct(cagr(b0.domestic,bN.domestic,12))],
+    ['Cap-Year Intl Change',pct(100*(aN.international-aP.international)/aP.international),pct(100*(bN.international-bP.international)/bP.international)],
+    ['2024-25 Domestic Change',pct(100*(aN.domestic-aP.domestic)/aP.domestic),pct(100*(bN.domestic-bP.domestic)/bP.domestic)]
+  ];
+  document.getElementById('cmpMetrics').innerHTML=`<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Metric</th><th class="num-c">${aName.replace(' College','')}</th><th class="num-c">${bName==='__SECTOR__'?'Sector Avg':bName.replace(' College','')}</th></tr></thead><tbody>`+
+    rows.map(r=>`<tr><td>${r[0]}</td><td class="num-c"><b>${r[1]}</b></td><td class="num-c">${r[2]}</td></tr>`).join('')+'</tbody></table></div>';
+}
+cmpA.onchange=cmpB.onchange=renderCmp; renderCmp();
+
+// Sortable 24-college leaderboard
+let rSort={k:'share_rank',asc:true};
+const rankRows=D.q3.map(r=>({...r,change:q2m[r.college_name].change,change_pct:q2m[r.college_name].change_pct,total:r.domestic+r.international}));
+function renderRankTbl(){
+  const q=document.getElementById('rankSearch').value.trim().toLowerCase();
+  const list=rankRows.filter(r=>r.college_name.toLowerCase().includes(q)).sort((a,b)=>{
+    const va=a[rSort.k], vb=b[rSort.k];
+    return (typeof va==='string'?va.localeCompare(vb):va-vb)*(rSort.asc?1:-1);
+  });
+  const cols=[['share_rank','Rank'],['college_name','College'],['domestic','Domestic 24-25'],['international','Intl 24-25'],['total','Total FT'],['intl_share_pct','Intl Share'],['change','YoY Intl Δ'],['change_pct','YoY Intl %']];
+  document.getElementById('rankTbl').innerHTML='<thead><tr>'+cols.map(c=>`<th data-k="${c[0]}" class="${c[0]==='college_name'?'':'num-c'}">${c[1]}${rSort.k===c[0]?(rSort.asc?' ▲':' ▼'):''}</th>`).join('')+'</tr></thead><tbody>'+
+    list.map(r=>`<tr class="${r.college_name==='Sheridan College'?'sh':''}"><td class="num-c">#${r.share_rank}</td><td>${r.college_name}</td><td class="num-c">${fmt(r.domestic)}</td><td class="num-c">${fmt(r.international)}</td><td class="num-c">${fmt(r.total)}</td><td class="num-c">${r.intl_share_pct.toFixed(1)}%</td><td class="num-c">${r.change>0?'+':''}${fmt(r.change)}</td><td class="num-c">${pct(r.change_pct)}</td></tr>`).join('')+'</tbody>';
+  document.querySelectorAll('#rankTbl th').forEach(th=>th.onclick=()=>{
+    const k=th.dataset.k; rSort={k,asc:rSort.k===k?!rSort.asc:k==='college_name'||k==='share_rank'}; renderRankTbl();
+  });
+}
+document.getElementById('rankSearch').oninput=renderRankTbl; renderRankTbl();
+function downloadCsv(name,headers,rows){
+  const esc=v=>`"${String(v??'').replace(/"/g,'""')}"`;
+  const csv=[headers.join(','),...rows.map(r=>r.map(esc).join(','))].join('\n');
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download=name; a.click();
+}
+document.getElementById('exportRankBtn').onclick=()=>downloadCsv('ontario_24_colleges_benchmark.csv',['rank','college','domestic_24_25','international_24_25','total_24_25','intl_share_pct','yoy_intl_change','yoy_intl_pct'],rankRows.map(r=>[r.share_rank,r.college_name,r.domestic,r.international,r.total,r.intl_share_pct,r.change,r.change_pct]));
+
+// 3. BUDGET & SEAT SIMULATOR
+const medChg=[...D.q2].map(r=>r.change_pct).sort((a,b)=>a-b)[12];
+const simPre=[['Sheridan 24-25',sh2.change_pct],['-10% Case',-10],['Sector Median',medChg],['Seneca',q2m['Seneca College'].change_pct],['Conestoga',q2m['Conestoga College'].change_pct],['Niagara',q2m['Niagara College'].change_pct]];
+document.getElementById('simPresets').innerHTML=simPre.map((p,i)=>`<button data-v="${p[1].toFixed(1)}" class="${i===1?'on':''}">${p[0]} (${pct(p[1])})</button>`).join('');
+document.querySelectorAll('#simPresets button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#simPresets button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); simI.value=b.dataset.v; renderSim();
+});
+let lastSimRows=[];
+function renderSim(){
+  const iv=+simI.value, dv=+simD.value, cv=+simC.value, rv=+simR.value;
+  simIv.textContent=pct(iv); simDv.textContent=pct(dv); simCv.textContent=cv.toFixed(1)+'%'; simRv.textContent=rv.toFixed(1)+'×';
+  const yrs=[{yr:'2024-25 (Actual)',dom:shLast.domestic,intl:shLast.international}];
+  for(let k=1;k<=3;k++){
+    const prev=yrs[k-1];
+    yrs.push({yr:`202${4+k}-2${5+k}F`,dom:prev.dom*(1+dv/100),intl:prev.intl*(1+iv/100)});
+  }
+  yrs.forEach(y=>{y.tot=y.dom+y.intl;y.share=100*y.intl/y.tot});
+  lastSimRows=yrs;
+  const y0=yrs[0], y1=yrs[1];
+  simTotal.textContent=fmt(y1.tot);
+  simDelta.textContent=`${y1.tot-y0.tot>=0?'+':''}${fmt(y1.tot-y0.tot)} students vs 2024-25`;
+  simShare.textContent=y1.share.toFixed(1)+'%';
+  const ok=y1.share<=cv;
+  simBadge.textContent=ok?'WITHIN CEILING':'EXCEEDS CEILING';
+  simBadge.className='tag '+(ok?'lime':'risk');
+  simShareSub.textContent=ok?`${(cv-y1.share).toFixed(1)} pp below ${cv.toFixed(1)}% ceiling`:`${(y1.share-cv).toFixed(1)} pp above ${cv.toFixed(1)}% ceiling`;
+  const lostIntl=Math.max(0,y0.intl-y1.intl);
+  simNeedH.textContent='+'+fmt(lostIntl);
+  simNeedR.textContent='+'+fmt(lostIntl*rv);
+  simNeedRSub.textContent=`at ${rv.toFixed(1)}× intl tuition ratio (Forecast)`;
+
+  // 3-Year SVG projection chart
+  const box=document.getElementById('simChart'); box.innerHTML='';
+  const W=620,H=210,L=52,R=20,T=20,B=32,mx=Math.max(28000,...yrs.map(d=>d.tot))*1.08;
+  const y=v=>T+(1-v/mx)*(H-T-B), step=(W-L-R)/yrs.length, bw=76;
+  const s=mk('svg',{viewBox:`0 0 ${W} ${H}`,style:'width:100%;display:block'});
+  [0,10000,20000,30000].filter(v=>v<=mx).forEach(v=>{
+    s.appendChild(mk('line',{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:'#ECEEE7'}));
+    s.appendChild(mk('text',{x:L-8,y:y(v)+4,'text-anchor':'end','font-size':11,'font-family':'IBM Plex Mono,monospace',fill:'#61675C'},(v/1000)+'k'));
+  });
+  yrs.forEach((d,i)=>{
+    const cx=L+i*step+step/2, yd=y(d.dom), yt=y(d.tot);
+    const r1=mk('rect',{x:cx-bw/2,y:yd,width:bw,height:H-B-yd,rx:4,fill:'#111311'});
+    const r2=mk('rect',{x:cx-bw/2,y:yt,width:bw,height:Math.max(2,yd-yt-2),rx:4,fill:i===0?'#84A82B':'#CEFA4D',stroke:'#111311','stroke-width':i===0?0:1});
+    const h=`<b>${d.yr}</b><br>Total: <b>${fmt(d.tot)}</b><br>Domestic: ${fmt(d.dom)}<br>International: ${fmt(d.intl)} (${d.share.toFixed(1)}%)`;
+    bindTip(r1,h); bindTip(r2,h); s.appendChild(r1); s.appendChild(r2);
+    s.appendChild(mk('text',{x:cx,y:yt-6,'text-anchor':'middle','font-size':11,'font-weight':700,'font-family':'IBM Plex Mono,monospace',fill:'#111311'},`${fmt(d.tot)} (${d.share.toFixed(1)}%)`));
+    s.appendChild(mk('text',{x:cx,y:H-10,'text-anchor':'middle','font-size':11,'font-weight':700,fill:'#363B32'},d.yr));
+  });
+  box.appendChild(s);
+
+  simTbl.innerHTML='<thead><tr><th>Year</th><th class="num-c">Domestic</th><th class="num-c">International</th><th class="num-c">Total</th><th class="num-c">Intl Share</th></tr></thead><tbody>'+
+    yrs.map((d,i)=>`<tr class="${i===0?'sh':''}"><td>${d.yr}</td><td class="num-c">${fmt(d.dom)}</td><td class="num-c">${fmt(d.intl)}</td><td class="num-c"><b>${fmt(d.tot)}</b></td><td class="num-c">${d.share.toFixed(1)}%</td></tr>`).join('')+'</tbody>';
+}
+[simI,simD,simC,simR].forEach(el=>el.oninput=renderSim); renderSim();
+document.getElementById('exportSimBtn').onclick=()=>downloadCsv('sheridan_forecast_scenario.csv',['year','domestic','international','total','intl_share_pct'],lastSimRows.map(d=>[d.yr,Math.round(d.dom),Math.round(d.intl),Math.round(d.tot),d.share.toFixed(1)]));
+
+// 4. 624-ROW DATA EXPLORER
+exCollege.add(new Option('All 24 colleges','')); colleges.forEach(c=>exCollege.add(new Option(c,c)));
+exYear.add(new Option('All 13 fiscal years','')); years.slice().reverse().forEach(y=>exYear.add(new Option(y,y)));
+let exSort={k:'fiscal_year',asc:false}, exFiltered=[];
+function renderExplorer(){
+  const c=exCollege.value, y=exYear.value, o=exOrigin.value, q=exSearch.value.trim().toLowerCase();
+  exFiltered=D.raw.filter(r=>(!c||r.college_name===c)&&(!y||r.fiscal_year===y)&&(!o||r.student_origin===o)&&(!q||`${r.college_name} ${r.fiscal_year} ${r.student_origin}`.toLowerCase().includes(q)))
+    .sort((a,b)=>{const va=a[exSort.k]??-1, vb=b[exSort.k]??-1; return (typeof va==='string'?va.localeCompare(vb):va-vb)*(exSort.asc?1:-1)});
+  let dom=0, intl=0;
+  exFiltered.forEach(r=>{if(Number.isFinite(r.headcount_ft_fall)){if(r.student_origin==='Domestic')dom+=r.headcount_ft_fall;else intl+=r.headcount_ft_fall}});
+  const tot=dom+intl;
+  exKpis.innerHTML=[
+    ['Matching Rows',`${exFiltered.length} / ${D.raw.length}`,'Exact slice of S3 CSV'],
+    ['Domestic Headcount',fmt(dom),'Sum across selected rows'],
+    ['International Headcount',fmt(intl),'Sum across selected rows'],
+    ['Slice Intl Share',tot?(100*intl/tot).toFixed(1)+'%':'—',`Combined total: ${fmt(tot)}`]
+  ].map(k=>`<div class="kpi"><div class="kpi-l">${k[0]}</div><div class="kpi-v">${k[1]}</div><div class="kpi-s">${k[2]}</div></div>`).join('');
+  const cols=[['college_name','College'],['fiscal_year','Fiscal Year'],['student_origin','Student Origin'],['headcount_ft_fall','Full-Time Fall Headcount']];
+  exTbl.innerHTML='<thead><tr>'+cols.map(col=>`<th data-k="${col[0]}" class="${col[0]==='headcount_ft_fall'?'num-c':''}">${col[1]}${exSort.k===col[0]?(exSort.asc?' ▲':' ▼'):''}</th>`).join('')+'</tr></thead><tbody>'+
+    exFiltered.map(r=>`<tr class="${r.college_name==='Sheridan College'?'sh':''}"><td>${r.college_name}</td><td>${r.fiscal_year}</td><td>${r.student_origin}</td><td class="num-c">${r.headcount_ft_fall==null?'* (suppressed)':fmt(r.headcount_ft_fall)}</td></tr>`).join('')+'</tbody>';
+  document.querySelectorAll('#exTbl th').forEach(th=>th.onclick=()=>{
+    const k=th.dataset.k; exSort={k,asc:exSort.k===k?!exSort.asc:k!=='headcount_ft_fall'}; renderExplorer();
+  });
+}
+[exCollege,exYear,exOrigin].forEach(e=>e.onchange=renderExplorer);
+exSearch.oninput=renderExplorer;
+exReset.onclick=()=>{exCollege.value='';exYear.value='';exOrigin.value='';exSearch.value='';renderExplorer()};
+exportRawBtn.onclick=()=>downloadCsv('ontario_enrolment_filtered.csv',['college_name','fiscal_year','student_origin','headcount_ft_fall'],exFiltered.map(r=>[r.college_name,r.fiscal_year,r.student_origin,r.headcount_ft_fall??'']));
+renderExplorer();
+
+// 5. AWS SQL & REDACTED PROOF VIEWER
+const sqlKeys=['0','1','2','3','4'];
+sqlSeg.innerHTML=sqlKeys.map(k=>`<button data-k="${k}" class="${k==='1'?'on':''}">Query ${k}${k==='0'?' (Check)':(k==='4'?' (AI Check)':'')}</button>`).join('');
+function showSql(k){
+  document.querySelectorAll('#sqlSeg button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+  sqlLabel.textContent=`Query ${k} · ${D.sql[k].title}`;
+  sqlPre.textContent=D.sql[k].sql;
+  sqlShot.src=`assets/public_shots/query${k}.png`;
+  const rows=D['q'+k], cols=Object.keys(rows[0]||{});
+  sqlResTbl.innerHTML='<thead><tr>'+cols.map(c=>`<th>${c}</th>`).join('')+'</tr></thead><tbody>'+
+    rows.map(r=>`<tr class="${r.college_name==='Sheridan College'?'sh':''}">`+cols.map(c=>`<td>${typeof r[c]==='number'?(Number.isInteger(r[c])?fmt(r[c]):r[c].toFixed(1)):r[c]}</td>`).join('')+'</tr>').join('')+'</tbody>';
+}
+document.querySelectorAll('#sqlSeg button').forEach(b=>b.onclick=()=>showSql(b.dataset.k));
+copySqlBtn.onclick=()=>{navigator.clipboard.writeText(sqlPre.textContent);copySqlBtn.textContent='Copied!';setTimeout(()=>copySqlBtn.textContent='Copy SQL',1200)};
+sqlShot.onclick=()=>{lbImg.src=sqlShot.src;lb.classList.add('on')};
+showSql('1');
+
+// Support direct hash URLs (#brief, #sector, #sim, #explorer, #aws)
+const initHash=location.hash.replace('#','');
+if(['brief','sector','sim','explorer','aws'].includes(initHash)) setTab(initHash);
+</script>
+</body>
+</html>

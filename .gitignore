@@ -1,0 +1,9 @@
+*.docx
+*.zip
+data/*.xlsx
+screenshots/
+ss/
+scratch/
+report.html
+*.pdf
+.impeccable/

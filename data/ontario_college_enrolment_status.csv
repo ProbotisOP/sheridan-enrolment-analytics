@@ -1,0 +1,625 @@
+college_name,fiscal_year,student_origin,headcount_ft_fall
+Algonquin College,2012-2013,Domestic,15279
+Algonquin College,2012-2013,International,789
+Algonquin College,2013-2014,Domestic,15911
+Algonquin College,2013-2014,International,933
+Algonquin College,2014-2015,Domestic,15873
+Algonquin College,2014-2015,International,1152
+Algonquin College,2015-2016,Domestic,16133
+Algonquin College,2015-2016,International,1302
+Algonquin College,2016-2017,Domestic,15802
+Algonquin College,2016-2017,International,1583
+Algonquin College,2017-2018,Domestic,16126
+Algonquin College,2017-2018,International,2205
+Algonquin College,2018-2019,Domestic,16257
+Algonquin College,2018-2019,International,3128
+Algonquin College,2019-2020,Domestic,15953
+Algonquin College,2019-2020,International,3880
+Algonquin College,2020-2021,Domestic,15153
+Algonquin College,2020-2021,International,3068
+Algonquin College,2021-2022,Domestic,14373
+Algonquin College,2021-2022,International,2543
+Algonquin College,2022-2023,Domestic,14127
+Algonquin College,2022-2023,International,3751
+Algonquin College,2023-2024,Domestic,14191
+Algonquin College,2023-2024,International,6910
+Algonquin College,2024-2025,Domestic,14605
+Algonquin College,2024-2025,International,6787
+Cambrian College,2012-2013,Domestic,3966
+Cambrian College,2012-2013,International,693
+Cambrian College,2013-2014,Domestic,3981
+Cambrian College,2013-2014,International,1051
+Cambrian College,2014-2015,Domestic,4095
+Cambrian College,2014-2015,International,996
+Cambrian College,2015-2016,Domestic,3840
+Cambrian College,2015-2016,International,1722
+Cambrian College,2016-2017,Domestic,3795
+Cambrian College,2016-2017,International,2038
+Cambrian College,2017-2018,Domestic,3771
+Cambrian College,2017-2018,International,2689
+Cambrian College,2018-2019,Domestic,3496
+Cambrian College,2018-2019,International,2727
+Cambrian College,2019-2020,Domestic,3207
+Cambrian College,2019-2020,International,3405
+Cambrian College,2020-2021,Domestic,3162
+Cambrian College,2020-2021,International,4185
+Cambrian College,2021-2022,Domestic,3172
+Cambrian College,2021-2022,International,4110
+Cambrian College,2022-2023,Domestic,2854
+Cambrian College,2022-2023,International,4900
+Cambrian College,2023-2024,Domestic,2845
+Cambrian College,2023-2024,International,8456
+Cambrian College,2024-2025,Domestic,3202
+Cambrian College,2024-2025,International,8115
+Canadore College,2012-2013,Domestic,2434
+Canadore College,2012-2013,International,118
+Canadore College,2013-2014,Domestic,2456
+Canadore College,2013-2014,International,149
+Canadore College,2014-2015,Domestic,2459
+Canadore College,2014-2015,International,206
+Canadore College,2015-2016,Domestic,2358
+Canadore College,2015-2016,International,377
+Canadore College,2016-2017,Domestic,2337
+Canadore College,2016-2017,International,1507
+Canadore College,2017-2018,Domestic,2406
+Canadore College,2017-2018,International,2259
+Canadore College,2018-2019,Domestic,2551
+Canadore College,2018-2019,International,2341
+Canadore College,2019-2020,Domestic,2534
+Canadore College,2019-2020,International,2442
+Canadore College,2020-2021,Domestic,2386
+Canadore College,2020-2021,International,5163
+Canadore College,2021-2022,Domestic,2253
+Canadore College,2021-2022,International,5834
+Canadore College,2022-2023,Domestic,2186
+Canadore College,2022-2023,International,5741
+Canadore College,2023-2024,Domestic,2329
+Canadore College,2023-2024,International,7008
+Canadore College,2024-2025,Domestic,2294
+Canadore College,2024-2025,International,6824
+Centennial College,2012-2013,Domestic,9807
+Centennial College,2012-2013,International,3509
+Centennial College,2013-2014,Domestic,10063
+Centennial College,2013-2014,International,3796
+Centennial College,2014-2015,Domestic,9744
+Centennial College,2014-2015,International,4549
+Centennial College,2015-2016,Domestic,9581
+Centennial College,2015-2016,International,5374
+Centennial College,2016-2017,Domestic,9479
+Centennial College,2016-2017,International,6123
+Centennial College,2017-2018,Domestic,9755
+Centennial College,2017-2018,International,8269
+Centennial College,2018-2019,Domestic,10011
+Centennial College,2018-2019,International,10035
+Centennial College,2019-2020,Domestic,9822
+Centennial College,2019-2020,International,10280
+Centennial College,2020-2021,Domestic,9751
+Centennial College,2020-2021,International,7925
+Centennial College,2021-2022,Domestic,9671
+Centennial College,2021-2022,International,7501
+Centennial College,2022-2023,Domestic,9231
+Centennial College,2022-2023,International,12456
+Centennial College,2023-2024,Domestic,9462
+Centennial College,2023-2024,International,14769
+Centennial College,2024-2025,Domestic,10001
+Centennial College,2024-2025,International,10416
+Collège Boréal,2012-2013,Domestic,1549
+Collège Boréal,2012-2013,International,15
+Collège Boréal,2013-2014,Domestic,1510
+Collège Boréal,2013-2014,International,20
+Collège Boréal,2014-2015,Domestic,1468
+Collège Boréal,2014-2015,International,24
+Collège Boréal,2015-2016,Domestic,1425
+Collège Boréal,2015-2016,International,28
+Collège Boréal,2016-2017,Domestic,1292
+Collège Boréal,2016-2017,International,30
+Collège Boréal,2017-2018,Domestic,1301
+Collège Boréal,2017-2018,International,39
+Collège Boréal,2018-2019,Domestic,1238
+Collège Boréal,2018-2019,International,78
+Collège Boréal,2019-2020,Domestic,1203
+Collège Boréal,2019-2020,International,117
+Collège Boréal,2020-2021,Domestic,1137
+Collège Boréal,2020-2021,International,126
+Collège Boréal,2021-2022,Domestic,954
+Collège Boréal,2021-2022,International,178
+Collège Boréal,2022-2023,Domestic,917
+Collège Boréal,2022-2023,International,393
+Collège Boréal,2023-2024,Domestic,1003
+Collège Boréal,2023-2024,International,751
+Collège Boréal,2024-2025,Domestic,1161
+Collège Boréal,2024-2025,International,1019
+Conestoga College,2012-2013,Domestic,9678
+Conestoga College,2012-2013,International,783
+Conestoga College,2013-2014,Domestic,10186
+Conestoga College,2013-2014,International,620
+Conestoga College,2014-2015,Domestic,10251
+Conestoga College,2014-2015,International,753
+Conestoga College,2015-2016,Domestic,10466
+Conestoga College,2015-2016,International,1026
+Conestoga College,2016-2017,Domestic,10278
+Conestoga College,2016-2017,International,1373
+Conestoga College,2017-2018,Domestic,10201
+Conestoga College,2017-2018,International,2344
+Conestoga College,2018-2019,Domestic,10309
+Conestoga College,2018-2019,International,5077
+Conestoga College,2019-2020,Domestic,10147
+Conestoga College,2019-2020,International,6798
+Conestoga College,2020-2021,Domestic,9704
+Conestoga College,2020-2021,International,8453
+Conestoga College,2021-2022,Domestic,9735
+Conestoga College,2021-2022,International,12797
+Conestoga College,2022-2023,Domestic,8847
+Conestoga College,2022-2023,International,16391
+Conestoga College,2023-2024,Domestic,9377
+Conestoga College,2023-2024,International,32016
+Conestoga College,2024-2025,Domestic,10023
+Conestoga College,2024-2025,International,23298
+Confederation College,2012-2013,Domestic,3133
+Confederation College,2012-2013,International,93
+Confederation College,2013-2014,Domestic,3067
+Confederation College,2013-2014,International,177
+Confederation College,2014-2015,Domestic,3107
+Confederation College,2014-2015,International,276
+Confederation College,2015-2016,Domestic,3037
+Confederation College,2015-2016,International,362
+Confederation College,2016-2017,Domestic,2924
+Confederation College,2016-2017,International,387
+Confederation College,2017-2018,Domestic,2836
+Confederation College,2017-2018,International,428
+Confederation College,2018-2019,Domestic,2702
+Confederation College,2018-2019,International,658
+Confederation College,2019-2020,Domestic,2462
+Confederation College,2019-2020,International,788
+Confederation College,2020-2021,Domestic,2229
+Confederation College,2020-2021,International,560
+Confederation College,2021-2022,Domestic,2075
+Confederation College,2021-2022,International,612
+Confederation College,2022-2023,Domestic,1977
+Confederation College,2022-2023,International,1054
+Confederation College,2023-2024,Domestic,2060
+Confederation College,2023-2024,International,1595
+Confederation College,2024-2025,Domestic,2186
+Confederation College,2024-2025,International,1462
+Durham College,2012-2013,Domestic,8522
+Durham College,2012-2013,International,297
+Durham College,2013-2014,Domestic,9305
+Durham College,2013-2014,International,335
+Durham College,2014-2015,Domestic,9435
+Durham College,2014-2015,International,453
+Durham College,2015-2016,Domestic,9506
+Durham College,2015-2016,International,497
+Durham College,2016-2017,Domestic,9503
+Durham College,2016-2017,International,601
+Durham College,2017-2018,Domestic,9786
+Durham College,2017-2018,International,1087
+Durham College,2018-2019,Domestic,9777
+Durham College,2018-2019,International,1847
+Durham College,2019-2020,Domestic,9679
+Durham College,2019-2020,International,1987
+Durham College,2020-2021,Domestic,9091
+Durham College,2020-2021,International,1472
+Durham College,2021-2022,Domestic,8522
+Durham College,2021-2022,International,1926
+Durham College,2022-2023,Domestic,7935
+Durham College,2022-2023,International,2482
+Durham College,2023-2024,Domestic,8659
+Durham College,2023-2024,International,3883
+Durham College,2024-2025,Domestic,9193
+Durham College,2024-2025,International,4177
+Fanshawe College,2012-2013,Domestic,13182
+Fanshawe College,2012-2013,International,1046
+Fanshawe College,2013-2014,Domestic,13310
+Fanshawe College,2013-2014,International,1339
+Fanshawe College,2014-2015,Domestic,13002
+Fanshawe College,2014-2015,International,1468
+Fanshawe College,2015-2016,Domestic,13029
+Fanshawe College,2015-2016,International,1652
+Fanshawe College,2016-2017,Domestic,13006
+Fanshawe College,2016-2017,International,2207
+Fanshawe College,2017-2018,Domestic,13198
+Fanshawe College,2017-2018,International,3471
+Fanshawe College,2018-2019,Domestic,13232
+Fanshawe College,2018-2019,International,4918
+Fanshawe College,2019-2020,Domestic,12758
+Fanshawe College,2019-2020,International,6072
+Fanshawe College,2020-2021,Domestic,12425
+Fanshawe College,2020-2021,International,5210
+Fanshawe College,2021-2022,Domestic,11966
+Fanshawe College,2021-2022,International,5444
+Fanshawe College,2022-2023,Domestic,11262
+Fanshawe College,2022-2023,International,7309
+Fanshawe College,2023-2024,Domestic,11818
+Fanshawe College,2023-2024,International,10884
+Fanshawe College,2024-2025,Domestic,12881
+Fanshawe College,2024-2025,International,10298
+George Brown College,2012-2013,Domestic,15308
+George Brown College,2012-2013,International,1945
+George Brown College,2013-2014,Domestic,16355
+George Brown College,2013-2014,International,2415
+George Brown College,2014-2015,Domestic,17194
+George Brown College,2014-2015,International,2697
+George Brown College,2015-2016,Domestic,17336
+George Brown College,2015-2016,International,3099
+George Brown College,2016-2017,Domestic,16727
+George Brown College,2016-2017,International,3462
+George Brown College,2017-2018,Domestic,16822
+George Brown College,2017-2018,International,4186
+George Brown College,2018-2019,Domestic,16393
+George Brown College,2018-2019,International,5028
+George Brown College,2019-2020,Domestic,15710
+George Brown College,2019-2020,International,5431
+George Brown College,2020-2021,Domestic,13754
+George Brown College,2020-2021,International,4871
+George Brown College,2021-2022,Domestic,13303
+George Brown College,2021-2022,International,4938
+George Brown College,2022-2023,Domestic,12094
+George Brown College,2022-2023,International,6372
+George Brown College,2023-2024,Domestic,12427
+George Brown College,2023-2024,International,9284
+George Brown College,2024-2025,Domestic,12933
+George Brown College,2024-2025,International,8789
+Georgian College,2012-2013,Domestic,9140
+Georgian College,2012-2013,International,547
+Georgian College,2013-2014,Domestic,9509
+Georgian College,2013-2014,International,605
+Georgian College,2014-2015,Domestic,9313
+Georgian College,2014-2015,International,820
+Georgian College,2015-2016,Domestic,8951
+Georgian College,2015-2016,International,1004
+Georgian College,2016-2017,Domestic,8783
+Georgian College,2016-2017,International,1286
+Georgian College,2017-2018,Domestic,8852
+Georgian College,2017-2018,International,1967
+Georgian College,2018-2019,Domestic,8242
+Georgian College,2018-2019,International,3109
+Georgian College,2019-2020,Domestic,7800
+Georgian College,2019-2020,International,3753
+Georgian College,2020-2021,Domestic,7337
+Georgian College,2020-2021,International,3201
+Georgian College,2021-2022,Domestic,6648
+Georgian College,2021-2022,International,3595
+Georgian College,2022-2023,Domestic,5540
+Georgian College,2022-2023,International,8191
+Georgian College,2023-2024,Domestic,5771
+Georgian College,2023-2024,International,10452
+Georgian College,2024-2025,Domestic,6711
+Georgian College,2024-2025,International,8186
+Humber College,2012-2013,Domestic,20154
+Humber College,2012-2013,International,2979
+Humber College,2013-2014,Domestic,20945
+Humber College,2013-2014,International,2993
+Humber College,2014-2015,Domestic,20742
+Humber College,2014-2015,International,3081
+Humber College,2015-2016,Domestic,21512
+Humber College,2015-2016,International,3197
+Humber College,2016-2017,Domestic,21089
+Humber College,2016-2017,International,3810
+Humber College,2017-2018,Domestic,21654
+Humber College,2017-2018,International,4923
+Humber College,2018-2019,Domestic,21148
+Humber College,2018-2019,International,5601
+Humber College,2019-2020,Domestic,20975
+Humber College,2019-2020,International,6121
+Humber College,2020-2021,Domestic,19962
+Humber College,2020-2021,International,5226
+Humber College,2021-2022,Domestic,18239
+Humber College,2021-2022,International,5723
+Humber College,2022-2023,Domestic,16116
+Humber College,2022-2023,International,7667
+Humber College,2023-2024,Domestic,16045
+Humber College,2023-2024,International,9809
+Humber College,2024-2025,Domestic,16590
+Humber College,2024-2025,International,9988
+La Cité Collégiale,2012-2013,Domestic,4349
+La Cité Collégiale,2012-2013,International,78
+La Cité Collégiale,2013-2014,Domestic,4273
+La Cité Collégiale,2013-2014,International,114
+La Cité Collégiale,2014-2015,Domestic,4151
+La Cité Collégiale,2014-2015,International,162
+La Cité Collégiale,2015-2016,Domestic,4133
+La Cité Collégiale,2015-2016,International,201
+La Cité Collégiale,2016-2017,Domestic,4011
+La Cité Collégiale,2016-2017,International,274
+La Cité Collégiale,2017-2018,Domestic,4004
+La Cité Collégiale,2017-2018,International,310
+La Cité Collégiale,2018-2019,Domestic,4025
+La Cité Collégiale,2018-2019,International,457
+La Cité Collégiale,2019-2020,Domestic,3828
+La Cité Collégiale,2019-2020,International,769
+La Cité Collégiale,2020-2021,Domestic,3539
+La Cité Collégiale,2020-2021,International,970
+La Cité Collégiale,2021-2022,Domestic,3401
+La Cité Collégiale,2021-2022,International,1366
+La Cité Collégiale,2022-2023,Domestic,3087
+La Cité Collégiale,2022-2023,International,1815
+La Cité Collégiale,2023-2024,Domestic,3184
+La Cité Collégiale,2023-2024,International,2975
+La Cité Collégiale,2024-2025,Domestic,3569
+La Cité Collégiale,2024-2025,International,3106
+Lambton College,2012-2013,Domestic,3164
+Lambton College,2012-2013,International,320
+Lambton College,2013-2014,Domestic,3108
+Lambton College,2013-2014,International,181
+Lambton College,2014-2015,Domestic,2847
+Lambton College,2014-2015,International,269
+Lambton College,2015-2016,Domestic,2691
+Lambton College,2015-2016,International,779
+Lambton College,2016-2017,Domestic,2608
+Lambton College,2016-2017,International,784
+Lambton College,2017-2018,Domestic,2584
+Lambton College,2017-2018,International,1870
+Lambton College,2018-2019,Domestic,2427
+Lambton College,2018-2019,International,2979
+Lambton College,2019-2020,Domestic,2385
+Lambton College,2019-2020,International,2688
+Lambton College,2020-2021,Domestic,2154
+Lambton College,2020-2021,International,6167
+Lambton College,2021-2022,Domestic,1911
+Lambton College,2021-2022,International,8773
+Lambton College,2022-2023,Domestic,1894
+Lambton College,2022-2023,International,11936
+Lambton College,2023-2024,Domestic,2082
+Lambton College,2023-2024,International,12075
+Lambton College,2024-2025,Domestic,2293
+Lambton College,2024-2025,International,10032
+Loyalist College,2012-2013,Domestic,2723
+Loyalist College,2012-2013,International,73
+Loyalist College,2013-2014,Domestic,2686
+Loyalist College,2013-2014,International,34
+Loyalist College,2014-2015,Domestic,2735
+Loyalist College,2014-2015,International,56
+Loyalist College,2015-2016,Domestic,2711
+Loyalist College,2015-2016,International,70
+Loyalist College,2016-2017,Domestic,2556
+Loyalist College,2016-2017,International,123
+Loyalist College,2017-2018,Domestic,2518
+Loyalist College,2017-2018,International,297
+Loyalist College,2018-2019,Domestic,2411
+Loyalist College,2018-2019,International,776
+Loyalist College,2019-2020,Domestic,2089
+Loyalist College,2019-2020,International,1190
+Loyalist College,2020-2021,Domestic,1864
+Loyalist College,2020-2021,International,1419
+Loyalist College,2021-2022,Domestic,1713
+Loyalist College,2021-2022,International,3761
+Loyalist College,2022-2023,Domestic,1722
+Loyalist College,2022-2023,International,5129
+Loyalist College,2023-2024,Domestic,1969
+Loyalist College,2023-2024,International,4943
+Loyalist College,2024-2025,Domestic,2410
+Loyalist College,2024-2025,International,4604
+Mohawk College,2012-2013,Domestic,11233
+Mohawk College,2012-2013,International,932
+Mohawk College,2013-2014,Domestic,11768
+Mohawk College,2013-2014,International,977
+Mohawk College,2014-2015,Domestic,12016
+Mohawk College,2014-2015,International,1093
+Mohawk College,2015-2016,Domestic,11926
+Mohawk College,2015-2016,International,1442
+Mohawk College,2016-2017,Domestic,11788
+Mohawk College,2016-2017,International,1962
+Mohawk College,2017-2018,Domestic,11899
+Mohawk College,2017-2018,International,2636
+Mohawk College,2018-2019,Domestic,11468
+Mohawk College,2018-2019,International,2988
+Mohawk College,2019-2020,Domestic,10792
+Mohawk College,2019-2020,International,3357
+Mohawk College,2020-2021,Domestic,9974
+Mohawk College,2020-2021,International,2843
+Mohawk College,2021-2022,Domestic,9587
+Mohawk College,2021-2022,International,2288
+Mohawk College,2022-2023,Domestic,8992
+Mohawk College,2022-2023,International,4047
+Mohawk College,2023-2024,Domestic,8739
+Mohawk College,2023-2024,International,7310
+Mohawk College,2024-2025,Domestic,9336
+Mohawk College,2024-2025,International,6252
+Niagara College,2012-2013,Domestic,7649
+Niagara College,2012-2013,International,987
+Niagara College,2013-2014,Domestic,7852
+Niagara College,2013-2014,International,1201
+Niagara College,2014-2015,Domestic,7505
+Niagara College,2014-2015,International,1337
+Niagara College,2015-2016,Domestic,7399
+Niagara College,2015-2016,International,1755
+Niagara College,2016-2017,Domestic,7090
+Niagara College,2016-2017,International,1830
+Niagara College,2017-2018,Domestic,7112
+Niagara College,2017-2018,International,2694
+Niagara College,2018-2019,Domestic,6714
+Niagara College,2018-2019,International,3965
+Niagara College,2019-2020,Domestic,6403
+Niagara College,2019-2020,International,3715
+Niagara College,2020-2021,Domestic,5958
+Niagara College,2020-2021,International,2482
+Niagara College,2021-2022,Domestic,5420
+Niagara College,2021-2022,International,3689
+Niagara College,2022-2023,Domestic,5174
+Niagara College,2022-2023,International,9080
+Niagara College,2023-2024,Domestic,5271
+Niagara College,2023-2024,International,13880
+Niagara College,2024-2025,Domestic,5766
+Niagara College,2024-2025,International,9532
+Northern College,2012-2013,Domestic,1300
+Northern College,2012-2013,International,
+Northern College,2013-2014,Domestic,1302
+Northern College,2013-2014,International,
+Northern College,2014-2015,Domestic,1230
+Northern College,2014-2015,International,13
+Northern College,2015-2016,Domestic,1203
+Northern College,2015-2016,International,24
+Northern College,2016-2017,Domestic,1077
+Northern College,2016-2017,International,34
+Northern College,2017-2018,Domestic,1088
+Northern College,2017-2018,International,67
+Northern College,2018-2019,Domestic,927
+Northern College,2018-2019,International,479
+Northern College,2019-2020,Domestic,884
+Northern College,2019-2020,International,650
+Northern College,2020-2021,Domestic,885
+Northern College,2020-2021,International,4565
+Northern College,2021-2022,Domestic,857
+Northern College,2021-2022,International,3377
+Northern College,2022-2023,Domestic,807
+Northern College,2022-2023,International,4258
+Northern College,2023-2024,Domestic,856
+Northern College,2023-2024,International,6058
+Northern College,2024-2025,Domestic,944
+Northern College,2024-2025,International,4339
+Sault College,2012-2013,Domestic,2343
+Sault College,2012-2013,International,
+Sault College,2013-2014,Domestic,2449
+Sault College,2013-2014,International,13
+Sault College,2014-2015,Domestic,2300
+Sault College,2014-2015,International,51
+Sault College,2015-2016,Domestic,2253
+Sault College,2015-2016,International,63
+Sault College,2016-2017,Domestic,2091
+Sault College,2016-2017,International,101
+Sault College,2017-2018,Domestic,2063
+Sault College,2017-2018,International,139
+Sault College,2018-2019,Domestic,2009
+Sault College,2018-2019,International,316
+Sault College,2019-2020,Domestic,1794
+Sault College,2019-2020,International,930
+Sault College,2020-2021,Domestic,1430
+Sault College,2020-2021,International,1124
+Sault College,2021-2022,Domestic,1350
+Sault College,2021-2022,International,2085
+Sault College,2022-2023,Domestic,1298
+Sault College,2022-2023,International,2698
+Sault College,2023-2024,Domestic,1401
+Sault College,2023-2024,International,3572
+Sault College,2024-2025,Domestic,1442
+Sault College,2024-2025,International,3261
+Seneca College,2012-2013,Domestic,17274
+Seneca College,2012-2013,International,2563
+Seneca College,2013-2014,Domestic,17824
+Seneca College,2013-2014,International,2961
+Seneca College,2014-2015,Domestic,17239
+Seneca College,2014-2015,International,3816
+Seneca College,2015-2016,Domestic,17274
+Seneca College,2015-2016,International,4631
+Seneca College,2016-2017,Domestic,16323
+Seneca College,2016-2017,International,4884
+Seneca College,2017-2018,Domestic,16696
+Seneca College,2017-2018,International,5751
+Seneca College,2018-2019,Domestic,16414
+Seneca College,2018-2019,International,6886
+Seneca College,2019-2020,Domestic,15892
+Seneca College,2019-2020,International,8459
+Seneca College,2020-2021,Domestic,16578
+Seneca College,2020-2021,International,9586
+Seneca College,2021-2022,Domestic,15746
+Seneca College,2021-2022,International,12682
+Seneca College,2022-2023,Domestic,13654
+Seneca College,2022-2023,International,13666
+Seneca College,2023-2024,Domestic,14113
+Seneca College,2023-2024,International,14689
+Seneca College,2024-2025,Domestic,15022
+Seneca College,2024-2025,International,12301
+Sheridan College,2012-2013,Domestic,14832
+Sheridan College,2012-2013,International,2274
+Sheridan College,2013-2014,Domestic,14913
+Sheridan College,2013-2014,International,2566
+Sheridan College,2014-2015,Domestic,14581
+Sheridan College,2014-2015,International,3205
+Sheridan College,2015-2016,Domestic,14627
+Sheridan College,2015-2016,International,4043
+Sheridan College,2016-2017,Domestic,14345
+Sheridan College,2016-2017,International,4711
+Sheridan College,2017-2018,Domestic,14344
+Sheridan College,2017-2018,International,5550
+Sheridan College,2018-2019,Domestic,14250
+Sheridan College,2018-2019,International,6105
+Sheridan College,2019-2020,Domestic,14170
+Sheridan College,2019-2020,International,6661
+Sheridan College,2020-2021,Domestic,13827
+Sheridan College,2020-2021,International,5591
+Sheridan College,2021-2022,Domestic,12817
+Sheridan College,2021-2022,International,4588
+Sheridan College,2022-2023,Domestic,11979
+Sheridan College,2022-2023,International,6246
+Sheridan College,2023-2024,Domestic,12649
+Sheridan College,2023-2024,International,10946
+Sheridan College,2024-2025,Domestic,13053
+Sheridan College,2024-2025,International,11622
+Sir Sandford Fleming College,2012-2013,Domestic,5576
+Sir Sandford Fleming College,2012-2013,International,211
+Sir Sandford Fleming College,2013-2014,Domestic,5589
+Sir Sandford Fleming College,2013-2014,International,252
+Sir Sandford Fleming College,2014-2015,Domestic,5428
+Sir Sandford Fleming College,2014-2015,International,394
+Sir Sandford Fleming College,2015-2016,Domestic,5305
+Sir Sandford Fleming College,2015-2016,International,436
+Sir Sandford Fleming College,2016-2017,Domestic,5166
+Sir Sandford Fleming College,2016-2017,International,507
+Sir Sandford Fleming College,2017-2018,Domestic,5152
+Sir Sandford Fleming College,2017-2018,International,1024
+Sir Sandford Fleming College,2018-2019,Domestic,4843
+Sir Sandford Fleming College,2018-2019,International,1836
+Sir Sandford Fleming College,2019-2020,Domestic,4402
+Sir Sandford Fleming College,2019-2020,International,1916
+Sir Sandford Fleming College,2020-2021,Domestic,3665
+Sir Sandford Fleming College,2020-2021,International,1260
+Sir Sandford Fleming College,2021-2022,Domestic,3609
+Sir Sandford Fleming College,2021-2022,International,1106
+Sir Sandford Fleming College,2022-2023,Domestic,3188
+Sir Sandford Fleming College,2022-2023,International,2196
+Sir Sandford Fleming College,2023-2024,Domestic,3220
+Sir Sandford Fleming College,2023-2024,International,7972
+Sir Sandford Fleming College,2024-2025,Domestic,3003
+Sir Sandford Fleming College,2024-2025,International,7733
+St. Clair College,2012-2013,Domestic,7829
+St. Clair College,2012-2013,International,229
+St. Clair College,2013-2014,Domestic,7977
+St. Clair College,2013-2014,International,254
+St. Clair College,2014-2015,Domestic,7951
+St. Clair College,2014-2015,International,548
+St. Clair College,2015-2016,Domestic,7912
+St. Clair College,2015-2016,International,684
+St. Clair College,2016-2017,Domestic,7720
+St. Clair College,2016-2017,International,1479
+St. Clair College,2017-2018,Domestic,7761
+St. Clair College,2017-2018,International,2441
+St. Clair College,2018-2019,Domestic,7331
+St. Clair College,2018-2019,International,5110
+St. Clair College,2019-2020,Domestic,7241
+St. Clair College,2019-2020,International,3920
+St. Clair College,2020-2021,Domestic,6971
+St. Clair College,2020-2021,International,6392
+St. Clair College,2021-2022,Domestic,6531
+St. Clair College,2021-2022,International,6618
+St. Clair College,2022-2023,Domestic,6666
+St. Clair College,2022-2023,International,6815
+St. Clair College,2023-2024,Domestic,6778
+St. Clair College,2023-2024,International,9110
+St. Clair College,2024-2025,Domestic,7356
+St. Clair College,2024-2025,International,8204
+St. Lawrence College,2012-2013,Domestic,5844
+St. Lawrence College,2012-2013,International,120
+St. Lawrence College,2013-2014,Domestic,6274
+St. Lawrence College,2013-2014,International,528
+St. Lawrence College,2014-2015,Domestic,6017
+St. Lawrence College,2014-2015,International,651
+St. Lawrence College,2015-2016,Domestic,5857
+St. Lawrence College,2015-2016,International,734
+St. Lawrence College,2016-2017,Domestic,5735
+St. Lawrence College,2016-2017,International,1273
+St. Lawrence College,2017-2018,Domestic,5910
+St. Lawrence College,2017-2018,International,2772
+St. Lawrence College,2018-2019,Domestic,5733
+St. Lawrence College,2018-2019,International,3062
+St. Lawrence College,2019-2020,Domestic,5438
+St. Lawrence College,2019-2020,International,3576
+St. Lawrence College,2020-2021,Domestic,4872
+St. Lawrence College,2020-2021,International,4356
+St. Lawrence College,2021-2022,Domestic,4613
+St. Lawrence College,2021-2022,International,4424
+St. Lawrence College,2022-2023,Domestic,4287
+St. Lawrence College,2022-2023,International,6957
+St. Lawrence College,2023-2024,Domestic,4295
+St. Lawrence College,2023-2024,International,7284
+St. Lawrence College,2024-2025,Domestic,4576
+St. Lawrence College,2024-2025,International,5426
